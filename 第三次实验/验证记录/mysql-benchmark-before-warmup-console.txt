@@ -1,0 +1,21 @@
+Reliability progress: 250/1000 requests
+Reliability progress: 500/1000 requests
+Reliability progress: 750/1000 requests
+Reliability progress: 1000/1000 requests
+Benchmark criteria were not met; inspect recorded samples
+{
+  "performance": {
+    "concurrency": 20,
+    "requests": 100,
+    "within_one_second": 80,
+    "failed": 0,
+    "p95_seconds": 1.8895565000129864,
+    "median_seconds": 0.26343559997621924
+  },
+  "reliability": {
+    "operations": 1000,
+    "successful": 1000,
+    "unhandled_or_crash": 0,
+    "business_rejections": 0
+  }
+}

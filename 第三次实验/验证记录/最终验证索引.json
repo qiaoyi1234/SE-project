@@ -1,0 +1,18 @@
+{
+  "productionPythonLines": 2246,
+  "sqliteTests": 33,
+  "mysqlTests": 33,
+  "mysqlSkippedSqliteOnly": 1,
+  "performancePassed": 100,
+  "performanceTotal": 100,
+  "p95Seconds": 0.15800699999090284,
+  "reliabilitySuccessful": 1000,
+  "reliabilityTotal": 1000,
+  "unhandledErrors": 0,
+  "style": "Ruff check and format passed",
+  "buildSha256": "5a80de769fe0e8876169972d13494705cb88cf8a1334a26882055b52181dc5da",
+  "localPreview": "http://127.0.0.1:8081",
+  "gitCommitOrPushPerformed": false,
+  "environmentNote": "实际主机32逻辑处理器、约32GB内存；4核8GB约定环境及真人3分钟易用性仍需另行验收",
+  "report": "未生成实验报告，按PDF要求由学生独立撰写"
+}

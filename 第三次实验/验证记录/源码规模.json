@@ -1,0 +1,65 @@
+{
+  "scope": "market/*.py only; excludes tests, tools, HTML, CSS and JavaScript",
+  "files": {
+    "market\\__init__.py": {
+      "physical": 3,
+      "code_without_comments_blank_docstrings": 1
+    },
+    "market\\__main__.py": {
+      "physical": 56,
+      "code_without_comments_blank_docstrings": 49
+    },
+    "market\\account.py": {
+      "physical": 157,
+      "code_without_comments_blank_docstrings": 136
+    },
+    "market\\application.py": {
+      "physical": 138,
+      "code_without_comments_blank_docstrings": 120
+    },
+    "market\\audit.py": {
+      "physical": 109,
+      "code_without_comments_blank_docstrings": 100
+    },
+    "market\\catalog.py": {
+      "physical": 221,
+      "code_without_comments_blank_docstrings": 205
+    },
+    "market\\common.py": {
+      "physical": 113,
+      "code_without_comments_blank_docstrings": 73
+    },
+    "market\\credit.py": {
+      "physical": 258,
+      "code_without_comments_blank_docstrings": 242
+    },
+    "market\\database.py": {
+      "physical": 383,
+      "code_without_comments_blank_docstrings": 357
+    },
+    "market\\http.py": {
+      "physical": 295,
+      "code_without_comments_blank_docstrings": 268
+    },
+    "market\\notify.py": {
+      "physical": 45,
+      "code_without_comments_blank_docstrings": 37
+    },
+    "market\\search.py": {
+      "physical": 104,
+      "code_without_comments_blank_docstrings": 96
+    },
+    "market\\states.py": {
+      "physical": 113,
+      "code_without_comments_blank_docstrings": 93
+    },
+    "market\\trade.py": {
+      "physical": 498,
+      "code_without_comments_blank_docstrings": 469
+    }
+  },
+  "total": {
+    "physical": 2493,
+    "code_without_comments_blank_docstrings": 2246
+  }
+}

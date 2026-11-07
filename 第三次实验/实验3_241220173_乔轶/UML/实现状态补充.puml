@@ -1,0 +1,33 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+title 实验三：补齐订单取消与预约结束
+state "待下单" as Wait
+state "已下单" as Placed
+state "已完成" as Completed
+state "已取消" as Cancelled
+state "已作废" as Void
+[*] --> Wait : 卖家确认预约
+Wait --> Placed : 买家24小时内下单
+Wait --> Cancelled : 买家取消 / 24小时超时
+Placed --> Cancelled : 买家取消
+Placed --> Completed : 买卖双方之一确认线下交付
+Wait --> Void : 商品下架 / 管理员删除预约
+Placed --> Void : 商品下架 / 管理员删除预约
+Wait --> Cancelled : 删除商品（REQ-028）
+Placed --> Cancelled : 删除商品（REQ-028）
+Completed --> [*]
+Cancelled --> [*]
+Void --> [*]
+note right of Cancelled
+  任一订单进入终态时：
+  关联预约 closed=1，active_key释放；
+  立即回收双方联系方式可见性。
+  历史预约仍保留“已确认”事实，
+  不额外增加第六种预约状态。
+end note
+note bottom of Completed
+  完成后商品、订单不可变更或删除。
+  商品与订单完成状态在同一事务内写入。
+end note
+@enduml

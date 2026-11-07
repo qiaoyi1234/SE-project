@@ -1,0 +1,15 @@
+{
+  "health": {
+    "code": 0,
+    "message": "成功",
+    "data": {
+      "status": "ok",
+      "version": "1.0.0"
+    }
+  },
+  "html_status": 200,
+  "javascript_status": 200,
+  "login_status": 200,
+  "products_status": 200,
+  "products_total": 5
+}

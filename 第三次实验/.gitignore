@@ -1,0 +1,14 @@
+.venv/
+tmp/
+runtime/
+**/__pycache__/
+**/.ruff_cache/
+**/dist/
+**/*.sqlite3*
+**/local.env
+**/mysql-data/
+**/data/
+**/data-*/
+实验三_软件实现与构建.pdf
+验证记录/本地服务日志.txt
+验证记录/构建产物运行.txt

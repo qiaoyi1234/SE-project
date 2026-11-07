@@ -1,0 +1,98 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty members
+title 实验三 Python 实现：模块、端口与事务边界
+package "M0 公共层" {
+  class Actor
+  class Database {
+    + transaction(write) : UnitOfWork
+    + initialize()
+  }
+  class UnitOfWork {
+    + execute(sql, params)
+    + one(sql, params)
+    + all(sql, params)
+    + insert(table, values)
+  }
+  interface AuditPort
+  interface NotifyPort
+  interface CreditPort
+  interface ProductQueryApi
+}
+package "M1 账号" {
+  class AccountService {
+    + register(command)
+    + login(command)
+    + authenticate(token, csrf) : Actor
+  }
+}
+package "M2 商品写入" {
+  class ProductAppService
+  class ProductStateMachine
+  class TransitionContext
+  class StateGuard
+  class RoleGuard
+  class OwnerGuard
+  class BanGuard
+  class ReasonGuard
+  class ProductOfflineEvent
+}
+package "M3 商品检索" {
+  class ProductSearchService
+}
+package "M4 预约交易" {
+  class TradeAppService {
+    + reserve(actor, productId)
+    + confirm(actor, reservationId)
+    + place(actor, orderId)
+    + complete(actor, orderId)
+    + cancel_order(actor, orderId)
+    + on_product_offline(tx, event)
+  }
+  class ContactVisibilityPolicy
+  class TimeoutJob
+}
+package "M5 信用" {
+  class CreditAppService
+}
+package "M6 通知" {
+  class NotificationAppService
+}
+package "M7 审计统计" {
+  class AuditAppService
+  class StatisticsService
+}
+ProductAppService ..|> ProductQueryApi
+CreditAppService ..|> CreditPort
+NotificationAppService ..|> NotifyPort
+AuditAppService ..|> AuditPort
+Database *-- UnitOfWork
+ProductAppService --> ProductStateMachine
+ProductStateMachine --> TransitionContext
+ProductStateMachine --> StateGuard
+ProductStateMachine --> RoleGuard
+ProductStateMachine --> OwnerGuard
+ProductStateMachine --> BanGuard
+ProductStateMachine --> ReasonGuard
+ProductAppService --> ProductOfflineEvent : 发出
+ProductOfflineEvent ..> TradeAppService : 同事务同步消费
+TradeAppService --> ProductQueryApi
+TradeAppService --> ContactVisibilityPolicy
+TradeAppService --> CreditPort
+TradeAppService --> NotifyPort
+TradeAppService --> AuditPort
+ProductAppService --> CreditPort
+TimeoutJob --> TradeAppService
+note bottom of UnitOfWork
+  写操作、通知、审计在同一事务中提交或回滚。
+  SQLite：BEGIN IMMEDIATE + WAL。
+  MySQL 8：CAS更新 + 生成列唯一索引 + 信用聚合行锁。
+end note
+note bottom of ContactVisibilityPolicy
+  根据当前预约、订单状态与截止时间实时判定。
+  不维护联系方式可见性副本。
+end note
+@enduml

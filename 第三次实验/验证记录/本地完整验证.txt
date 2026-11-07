@@ -1,0 +1,118 @@
+Running: -m compileall -q market tests tools
+Running: -m ruff check .
+All checks passed!
+Running: -m ruff format --check .
+23 files already formatted
+Running: -m unittest discover -v
+test_admin_registration_requires_invitation (tests.test_business.AccountTests.test_admin_registration_requires_invitation) ... ok
+test_five_failures_lock_even_correct_password_then_expire (tests.test_business.AccountTests.test_five_failures_lock_even_correct_password_then_expire) ... ok
+test_registration_uniqueness_hash_and_session (tests.test_business.AccountTests.test_registration_uniqueness_hash_and_session) ... ok
+test_success_resets_consecutive_failures (tests.test_business.AccountTests.test_success_resets_consecutive_failures) ... ok
+test_all_fifteen_rules_and_every_other_state_action_rejected (tests.test_business.CatalogTests.test_all_fifteen_rules_and_every_other_state_action_rejected) ... ok
+test_price_validation_and_ownership (tests.test_business.CatalogTests.test_price_validation_and_ownership) ... ok
+test_review_reject_resubmit_and_terminal_product (tests.test_business.CatalogTests.test_review_reject_resubmit_and_terminal_product) ... ok
+test_search_combination_paging_ranges_and_wildcard_literals (tests.test_business.CatalogTests.test_search_combination_paging_ranges_and_wildcard_literals) ... ok
+test_seller_offline_republish_requires_review (tests.test_business.CatalogTests.test_seller_offline_republish_requires_review) ... ok
+test_audit_scope_notifications_and_database_immutability (tests.test_business.TimeoutCreditAuditTests.test_audit_scope_notifications_and_database_immutability) ... ok
+test_calendar_month_boundaries (tests.test_business.TimeoutCreditAuditTests.test_calendar_month_boundaries) ... ok
+test_duplicate_report_counts_once_and_retains_history (tests.test_business.TimeoutCreditAuditTests.test_duplicate_report_counts_once_and_retains_history) ... ok
+test_old_violations_do_not_count_in_sliding_window (tests.test_business.TimeoutCreditAuditTests.test_old_violations_do_not_count_in_sliding_window) ... ok
+test_order_timeout_releases_contact_and_unique_key (tests.test_business.TimeoutCreditAuditTests.test_order_timeout_releases_contact_and_unique_key) ... ok
+test_persistence_survives_application_restart (tests.test_business.TimeoutCreditAuditTests.test_persistence_survives_application_restart) ... ok
+test_reservation_timeout_boundary_notifies_and_is_idempotent (tests.test_business.TimeoutCreditAuditTests.test_reservation_timeout_boundary_notifies_and_is_idempotent) ... ok
+test_sliding_window_ban_permissions_expiry_and_early_unban (tests.test_business.TimeoutCreditAuditTests.test_sliding_window_ban_permissions_expiry_and_early_unban) ... ok
+test_statistics_use_exact_completed_and_published_scopes (tests.test_business.TimeoutCreditAuditTests.test_statistics_use_exact_completed_and_published_scopes) ... ok
+test_admin_deleting_active_reservation_closes_order_and_releases (tests.test_business.TradeTests.test_admin_deleting_active_reservation_closes_order_and_releases) ... ok
+test_cancel_before_confirmation_and_rebook (tests.test_business.TradeTests.test_cancel_before_confirmation_and_rebook) ... ok
+test_complete_flow_and_terminal_immutability (tests.test_business.TradeTests.test_complete_flow_and_terminal_immutability) ... ok
+test_contacts_are_visible_only_to_parties_and_reclaimed_on_end (tests.test_business.TradeTests.test_contacts_are_visible_only_to_parties_and_reclaimed_on_end) ... ok
+test_failure_rolls_back_product_order_notifications_and_audit (tests.test_business.TradeTests.test_failure_rolls_back_product_order_notifications_and_audit) ... ok
+test_order_cancel_in_both_open_states_releases_unique_key (tests.test_business.TradeTests.test_order_cancel_in_both_open_states_releases_unique_key) ... ok
+test_product_offline_and_deletion_cascade (tests.test_business.TradeTests.test_product_offline_and_deletion_cascade) ... ok
+test_racing_confirmation_and_cancel_leave_consistent_aggregate (tests.test_business.TradeTests.test_racing_confirmation_and_cancel_leave_consistent_aggregate) ... ok
+test_twenty_concurrent_reservations_exactly_one_wins (tests.test_business.TradeTests.test_twenty_concurrent_reservations_exactly_one_wins) ... ok
+test_unique_index_also_protects_direct_insert (tests.test_business.TradeTests.test_unique_index_also_protects_direct_insert) ... ok
+test_complete_flow_over_http_and_duplicate_submission (tests.test_http.HTTPTests.test_complete_flow_over_http_and_duplicate_submission) ... ok
+test_direct_role_escalation_and_peer_data_denied (tests.test_http.HTTPTests.test_direct_role_escalation_and_peer_data_denied) ... ok
+test_missing_session_csrf_and_cross_origin_rejected (tests.test_http.HTTPTests.test_missing_session_csrf_and_cross_origin_rejected) ... ok
+test_static_health_and_malformed_json (tests.test_http.HTTPTests.test_static_health_and_malformed_json) ... ok
+test_timer_automatically_expires_without_manual_scan (tests.test_http.HTTPTests.test_timer_automatically_expires_without_manual_scan) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 28.501s
+
+OK
+Running: tools/count_source.py
+{
+  "scope": "market/*.py only; excludes tests, tools, HTML, CSS and JavaScript",
+  "files": {
+    "market\\__init__.py": {
+      "physical": 3,
+      "code_without_comments_blank_docstrings": 1
+    },
+    "market\\__main__.py": {
+      "physical": 56,
+      "code_without_comments_blank_docstrings": 49
+    },
+    "market\\account.py": {
+      "physical": 157,
+      "code_without_comments_blank_docstrings": 136
+    },
+    "market\\application.py": {
+      "physical": 138,
+      "code_without_comments_blank_docstrings": 120
+    },
+    "market\\audit.py": {
+      "physical": 109,
+      "code_without_comments_blank_docstrings": 100
+    },
+    "market\\catalog.py": {
+      "physical": 221,
+      "code_without_comments_blank_docstrings": 205
+    },
+    "market\\common.py": {
+      "physical": 113,
+      "code_without_comments_blank_docstrings": 73
+    },
+    "market\\credit.py": {
+      "physical": 258,
+      "code_without_comments_blank_docstrings": 242
+    },
+    "market\\database.py": {
+      "physical": 383,
+      "code_without_comments_blank_docstrings": 357
+    },
+    "market\\http.py": {
+      "physical": 295,
+      "code_without_comments_blank_docstrings": 268
+    },
+    "market\\notify.py": {
+      "physical": 45,
+      "code_without_comments_blank_docstrings": 37
+    },
+    "market\\search.py": {
+      "physical": 104,
+      "code_without_comments_blank_docstrings": 96
+    },
+    "market\\states.py": {
+      "physical": 113,
+      "code_without_comments_blank_docstrings": 93
+    },
+    "market\\trade.py": {
+      "physical": 498,
+      "code_without_comments_blank_docstrings": 469
+    }
+  },
+  "total": {
+    "physical": 2493,
+    "code_without_comments_blank_docstrings": 2246
+  }
+}
+Running: tools/build.py
+{
+  "artifact": "campus-market.pyz",
+  "bytes": 43706,
+  "sha256": "5a80de769fe0e8876169972d13494705cb88cf8a1334a26882055b52181dc5da",
+  "command": "python dist/campus-market.pyz --seed-demo"
+}
+All verification steps passed.

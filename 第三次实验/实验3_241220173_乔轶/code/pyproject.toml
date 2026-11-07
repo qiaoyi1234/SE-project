@@ -1,0 +1,26 @@
+[project]
+name = "campus-market"
+version = "1.0.0"
+description = "实验三：校园二手交易系统"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+mysql = ["PyMySQL>=1.1,<2"]
+dev = ["ruff>=0.14,<1"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["market*"]
+
+[tool.setuptools.package-data]
+market = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
