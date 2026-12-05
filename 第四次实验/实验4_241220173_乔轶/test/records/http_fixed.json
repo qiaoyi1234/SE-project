@@ -1,0 +1,66 @@
+{
+  "source": "fixed",
+  "process_survived": true,
+  "cases": [
+    {
+      "id": "D1_unicode_invite",
+      "expected": 403,
+      "actual": 403,
+      "response": {
+        "code": 403,
+        "message": "管理员注册需要有效邀请码",
+        "data": null
+      }
+    },
+    {
+      "id": "D1_non_ascii_csrf",
+      "expected": 403,
+      "actual": 403,
+      "response": {
+        "code": 403,
+        "message": "请求验证失败，请刷新页面",
+        "data": null
+      }
+    },
+    {
+      "id": "D2_big_id",
+      "expected": 400,
+      "actual": 400,
+      "response": {
+        "code": 400,
+        "message": "资源 ID超出有效范围",
+        "data": null
+      }
+    },
+    {
+      "id": "D2_product_offset",
+      "expected": 400,
+      "actual": 400,
+      "response": {
+        "code": 400,
+        "message": "分页位置超出有效范围",
+        "data": null
+      }
+    },
+    {
+      "id": "D2_audit_offset",
+      "expected": 400,
+      "actual": 400,
+      "response": {
+        "code": 400,
+        "message": "分页位置超出有效范围",
+        "data": null
+      }
+    },
+    {
+      "id": "D3_json_depth",
+      "expected": 400,
+      "actual": 400,
+      "response": {
+        "code": 400,
+        "message": "JSON 嵌套层数过多",
+        "data": null
+      }
+    }
+  ]
+}

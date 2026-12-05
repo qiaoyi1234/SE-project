@@ -1,0 +1,89 @@
+{
+  "requirements_source": "实验四：软件分析、测试与修复.pdf，第1-5页；用户提供的助教补充通知",
+  "verified_local": [
+    {
+      "id": "2.1-1",
+      "requirement": "静态分析配置、扫描与缺陷位置",
+      "evidence": "analyze/Bandit/bandit.yaml; baseline_raw.json; mutants_raw.json",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.1-2",
+      "requirement": "模型提示、关键源码审查、分析记录",
+      "evidence": "analyze/ChatGPT/prompt_and_review.md; true_positive.json",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.1-3",
+      "requirement": "形式化输入转换、反例及修复契约",
+      "evidence": "analyze/CrossHair/baseline_contracts.py; fixed_contracts.py; crosshair_*.txt",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.1-4",
+      "requirement": "三工具 TP/FP、植入缺陷、误报比较",
+      "evidence": "analyze/*/true_positive.json; false_positive.json; tool_comparison.json; project/lab_mutants",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.2-1",
+      "requirement": "一个最小子功能覆盖率或用例数达标",
+      "evidence": "test/unit/test_json_input.py: json_object 共23条; records/coverage.json:29/29语句、16/16分支",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.2-2-TA",
+      "requirement": "同一组集成至少五个相关模块",
+      "evidence": "test/integration/trace_modules.py; records/integration_modules.json:六个业务模块",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.2-3",
+      "requirement": "模糊测试失败输入保存并复现",
+      "evidence": "test/fuzz/corpus; records/crash_process_replay.json; records/process_baseline_*.txt",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.3",
+      "requirement": "至少三项缺陷定位、修复、回归验证",
+      "evidence": "analyze/repair.patch; records/http_baseline.json; http_fixed.json; test/unit; test/integration",
+      "status": "satisfied"
+    },
+    {
+      "id": "2.4",
+      "requirement": "检查模型结果、记录使用过程与心得",
+      "evidence": "report/大模型辅助过程与心得_用户定稿.txt; report/render_report.py第十二节",
+      "status": "satisfied"
+    },
+    {
+      "id": "3.1-analysis",
+      "requirement": "分析过程、TP/FP、植入、误报原因与工具比较",
+      "evidence": "报告第二至五节",
+      "status": "satisfied"
+    },
+    {
+      "id": "3.1-tests",
+      "requirement": "单元和集成目的、对象、环境、方法、预期实际",
+      "evidence": "报告第六至七节; test/test_case_results.csv",
+      "status": "satisfied"
+    },
+    {
+      "id": "3.1-fuzz-fix",
+      "requirement": "模糊工具、崩溃用例；缺陷修复说明",
+      "evidence": "报告第八至九节",
+      "status": "satisfied"
+    },
+    {
+      "id": "3.1-ci-config",
+      "requirement": "完整 ci.yml 和关键配置注释",
+      "evidence": "仓库根 .github/workflows/ci.yml; project/.github/workflows/ci.yml; 报告第十至十一节",
+      "status": "satisfied"
+    }
+  ],
+  "remaining_before_final_delivery": [
+    "CI push and successful remote run",
+    "Real GitHub Actions screenshot and final report update",
+    "Named zip with report/project/analyze/test"
+  ],
+  "student_upload": "最终压缩包需由学生提交至 cslab-cms，截止2026-12-19 00:10。"
+}

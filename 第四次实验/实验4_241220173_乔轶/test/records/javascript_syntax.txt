@@ -1,0 +1,2 @@
+COMMAND: node --check project/market/web/app.js
+Exit code: 0

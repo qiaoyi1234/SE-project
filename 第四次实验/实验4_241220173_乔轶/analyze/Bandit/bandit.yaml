@@ -1,0 +1,2 @@
+# Scan all rules. Findings are retained and manually triaged; no skips/nosec added.
+exclude_dirs: ['tests', 'test', '.venv', 'tmp']

@@ -1,0 +1,77 @@
+{
+  "1": {
+    "id": "D1",
+    "CWE": "CWE-20",
+    "name": "NonAsciiSecretComparison",
+    "File": "analyze/baseline/market/account.py",
+    "Line": 55,
+    "At": "and hmac.compare_digest(invitation, self.admin_invite),",
+    "origin": "baseline",
+    "verdict": "TP",
+    "reason": "非 ASCII str 触发 TypeError，真实 HTTP 基线两种请求均 500，修复后 403。",
+    "evidence": [
+      "test/records/http_fixed.json"
+    ],
+    "provenance": "Current Codex session; prompt_and_review.md is a task summary, not a complete conversation export."
+  },
+  "2": {
+    "id": "D2",
+    "CWE": "CWE-20",
+    "name": "UnboundedSqlInteger",
+    "File": "analyze/baseline/market/search.py",
+    "Line": 64,
+    "At": "[*params, size, (page - 1) * size],",
+    "origin": "baseline",
+    "verdict": "TP",
+    "reason": "路由 ID 与乘积 OFFSET 未覆盖数据库 BIGINT 边界，真实 HTTP 三种请求 500，修复后 400。",
+    "evidence": [
+      "test/records/http_fixed.json"
+    ],
+    "provenance": "Current Codex session; prompt_and_review.md is a task summary, not a complete conversation export."
+  },
+  "3": {
+    "id": "D3",
+    "CWE": "CWE-674",
+    "name": "UnboundedJsonNesting",
+    "File": "analyze/baseline/market/http.py",
+    "Line": 102,
+    "At": "result = json.loads(data)",
+    "origin": "baseline",
+    "verdict": "TP",
+    "reason": "过深 JSON 抛 RecursionError，基线真实 HTTP 500，修复后 400。",
+    "evidence": [
+      "test/records/fuzz_baseline.json"
+    ],
+    "provenance": "Current Codex session; prompt_and_review.md is a task summary, not a complete conversation export."
+  },
+  "4": {
+    "id": "M4",
+    "CWE": "CWE-193",
+    "name": "DeadlineOffByOne",
+    "File": "project/lab_mutants/rules.py",
+    "Line": 6,
+    "At": "return now <= deadline",
+    "origin": "injected",
+    "verdict": "TP",
+    "reason": "截止时刻 now == deadline 时错误放行，单元反例与 CrossHair 一致。",
+    "evidence": [
+      "analyze/CrossHair/crosshair_mutants.txt"
+    ],
+    "provenance": "Current Codex session; prompt_and_review.md is a task summary, not a complete conversation export."
+  },
+  "5": {
+    "id": "M5",
+    "CWE": "CWE-863",
+    "name": "OwnerAuthorizationOr",
+    "File": "project/lab_mutants/rules.py",
+    "Line": 11,
+    "At": "return role == \"SELLER\" or owner == actor",
+    "origin": "injected",
+    "verdict": "TP",
+    "reason": "角色与所有者条件被 or 连接，非卖家也可能放行。",
+    "evidence": [
+      "test/unit/test_validation.py"
+    ],
+    "provenance": "Current Codex session; prompt_and_review.md is a task summary, not a complete conversation export."
+  }
+}

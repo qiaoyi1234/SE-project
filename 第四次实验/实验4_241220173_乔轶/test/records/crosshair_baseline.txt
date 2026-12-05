@@ -1,0 +1,2 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" -m crosshair check analyze/CrossHair/baseline_contracts.py --analysis_kind=PEP316 --report_all --per_condition_timeout=10
+C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\CrossHair\baseline_contracts.py:10: error: false when calling baseline_offset(4611686018427387906, 2) (which returns 9223372036854775810)

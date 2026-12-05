@@ -1,0 +1,16 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" test/fuzz/replay_case.py --source baseline --case D2-offset-overflow
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\fuzz\replay_case.py", line 34, in <module>
+    invoke()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\fuzz\replay_case.py", line 31, in invoke
+    return app.search.search(Actor(user["id"],"casebuyer","BUYER"),{"page":value[0],"size":value[1]})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\search.py", line 60, in search
+    rows = tx.all(
+           ^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 184, in all
+    cursor = self.execute(sql, params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 174, in execute
+    cursor.execute(sql, tuple(params))
+OverflowError: Python int too large to convert to SQLite INTEGER

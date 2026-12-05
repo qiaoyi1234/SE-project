@@ -1,0 +1,218 @@
+{
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tools": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "hypothesis": "6.170.27",
+    "bandit": "1.9.4",
+    "crosshair-tool": "0.0.115",
+    "z3-solver": "4.15.4.0",
+    "ruff": "0.17.6"
+  },
+  "results": [
+    {
+      "name": "bandit_baseline",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bandit",
+        "-r",
+        "analyze/baseline/market",
+        "-c",
+        "analyze/Bandit/bandit.yaml",
+        "-f",
+        "json",
+        "-o",
+        "analyze/Bandit/baseline_raw.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 1.031,
+      "expected_exit_codes": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "bandit_mutants",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bandit",
+        "-r",
+        "project/lab_mutants/security.py",
+        "-f",
+        "json",
+        "-o",
+        "analyze/Bandit/mutants_raw.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.579,
+      "expected_exit_codes": [
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "bandit_fixed",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bandit",
+        "-r",
+        "project/market",
+        "-c",
+        "analyze/Bandit/bandit.yaml",
+        "-f",
+        "json",
+        "-o",
+        "analyze/Bandit/fixed_raw.json"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.812,
+      "expected_exit_codes": [
+        0,
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "bandit_repaired_mutants",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "bandit",
+        "project/lab_mutants/fixed.py",
+        "-f",
+        "json",
+        "-o",
+        "analyze/Bandit/repaired_mutants_raw.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.563,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "crosshair_baseline",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "crosshair",
+        "check",
+        "analyze/CrossHair/baseline_contracts.py",
+        "--analysis_kind=PEP316",
+        "--report_all",
+        "--per_condition_timeout=10"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.781,
+      "expected_exit_codes": [
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "crosshair_mutants",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "crosshair",
+        "check",
+        "project/lab_mutants/rules.py",
+        "--analysis_kind=PEP316",
+        "--report_all",
+        "--per_condition_timeout=10"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.625,
+      "expected_exit_codes": [
+        1
+      ],
+      "ok": true
+    },
+    {
+      "name": "crosshair_fixed",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "crosshair",
+        "check",
+        "analyze/CrossHair/fixed_contracts.py",
+        "project/lab_mutants/fixed.py",
+        "--analysis_kind=PEP316",
+        "--report_all",
+        "--per_condition_timeout=15"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.64,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "http_baseline",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "test/reproduce_http.py",
+        "--source",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.36,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "http_fixed",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "test/reproduce_http.py",
+        "--source",
+        "fixed"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.343,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "fuzz_discovery",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "test/fuzz/discover.py",
+        "--source",
+        "baseline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.688,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "fuzz_replay_fixed",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "test/fuzz/discover.py",
+        "--source",
+        "fixed"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.891,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    }
+  ]
+}

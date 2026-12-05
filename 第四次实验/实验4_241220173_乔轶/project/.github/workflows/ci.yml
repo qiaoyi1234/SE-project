@@ -1,0 +1,58 @@
+# This file belongs at the ROOT of the existing SE-project repository.
+name: Lab4 analysis and tests
+on:
+  push:
+    branches: [main]  # Run after an approved push to the existing repository.
+  pull_request:
+    branches: [main]
+  workflow_dispatch:  # Allow manual reruns after the workflow has been pushed.
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 第四次实验/实验4_241220173_乔轶
+    env:
+      PYTHONPATH: project
+      PYTHONUTF8: '1'
+    steps:
+      - name: Checkout existing repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install experiment tools
+        run: python -m pip install -r project/requirements-lock.txt
+      - name: Compile and lint application
+        run: |
+          python -m compileall -q project/market
+          python -m ruff check project/market
+          node --check project/market/web/app.js
+      - name: Run all unit integration and generative tests
+        # All inherited and new tests run. JSON branch coverage is gated at 80%.
+        run: >-
+          python -m pytest project/tests test/unit test/integration test/fuzz
+          -c test/pytest.ini -v --hypothesis-show-statistics
+          --junitxml=test/records/ci-junit.xml
+          --cov=market.request_validation --cov-branch
+          --cov-report=term-missing --cov-report=xml:test/records/ci-coverage.xml
+          --cov-fail-under=80
+      - name: Verify integrated flow spans six business modules
+        run: python test/integration/trace_modules.py
+      - name: Check repaired formal contracts
+        run: >-
+          python -m crosshair check analyze/CrossHair/fixed_contracts.py
+          project/lab_mutants/fixed.py --analysis_kind=PEP316
+          --report_all --per_condition_timeout=15
+      - name: Upload test evidence
+        if: always()  # Keep diagnostic evidence even when a test fails.
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab4-test-evidence
+          path: |
+            第四次实验/实验4_241220173_乔轶/test/records/ci-*.xml
+            第四次实验/实验4_241220173_乔轶/test/records/integration_modules.json

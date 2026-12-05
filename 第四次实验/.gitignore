@@ -1,0 +1,13 @@
+.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.hypothesis/
+**/.ruff_cache/
+**/.coverage*
+**/data/
+**/dist/
+**/tmp/
+.playwright-cli/
+output/playwright/
+pip-*/
+实验四：软件分析、测试与修复.pdf

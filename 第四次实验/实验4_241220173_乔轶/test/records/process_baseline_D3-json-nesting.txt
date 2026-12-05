@@ -1,0 +1,20 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" test/fuzz/replay_case.py --source baseline --case D3-json-nesting
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\fuzz\replay_case.py", line 34, in <module>
+    invoke()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\fuzz\replay_case.py", line 32, in invoke
+    return MarketHandler._body(BodyHarness(('{"x":'*value+'0'+'}'*value).encode()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 102, in _body
+    result = json.loads(data)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string

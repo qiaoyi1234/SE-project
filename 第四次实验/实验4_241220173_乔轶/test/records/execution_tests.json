@@ -1,0 +1,89 @@
+{
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "tools": {
+    "pytest": "9.2.0",
+    "pytest-cov": "7.1.0",
+    "hypothesis": "6.170.27",
+    "bandit": "1.9.4",
+    "crosshair-tool": "0.0.115",
+    "z3-solver": "4.15.4.0",
+    "ruff": "0.17.6"
+  },
+  "results": [
+    {
+      "name": "all_tests",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "project/tests",
+        "test/unit",
+        "test/integration",
+        "test/fuzz",
+        "-c",
+        "test/pytest.ini",
+        "-v",
+        "--hypothesis-show-statistics",
+        "--junitxml=test/records/junit.xml",
+        "--cov=market.request_validation",
+        "--cov-branch",
+        "--cov-report=term-missing",
+        "--cov-report=json:test/records/coverage.json",
+        "--cov-report=html:test/records/coverage_html",
+        "--cov-fail-under=80"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 48.844,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "compilation",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "project/market"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.14,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "ruff",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "project/market"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.141,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    },
+    {
+      "name": "package_build",
+      "command": [
+        "C:\\Users\\乔轶\\Desktop\\Yi Qiao\\课程资料\\软件工程\\实验\\第四次实验\\.venv\\Scripts\\python.exe",
+        "project/tools/build.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.547,
+      "expected_exit_codes": [
+        0
+      ],
+      "ok": true
+    }
+  ]
+}

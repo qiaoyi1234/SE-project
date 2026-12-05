@@ -1,0 +1,34 @@
+{
+  "1": {
+    "id": "FP-B1",
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions",
+    "File": "analyze/baseline/market/database.py",
+    "Line": 193,
+    "At": "192         marks = \", \".join(\"?\" for _ in values)\n193         cursor = self.execute(f\"INSERT INTO {table} ({columns}) VALUES ({marks})\", values.values())\n194         result = cursor.lastrowid\n",
+    "origin": "baseline",
+    "rule": "B608",
+    "verdict": "FP",
+    "reason": "insert 的 table 和 values 键来自内部服务调用的常量，外部值以 placeholders 和绑定参数传入；未发现请求输入控制 SQL 标识符的调用路径。",
+    "evidence": [
+      "analyze/Bandit/baseline_raw.json",
+      "project/tests/test_business.py::CatalogTests::test_search_combination_paging_ranges_and_wildcard_literals"
+    ]
+  },
+  "2": {
+    "id": "FP-B2",
+    "CWE": "CWE-89",
+    "name": "hardcoded_sql_expressions",
+    "File": "analyze/baseline/market/search.py",
+    "Line": 59,
+    "At": "58         with self.db.transaction(write=False) as tx:\n59             total = tx.one(f\"SELECT COUNT(*) AS n FROM t_product p WHERE {where}\", params)[\"n\"]\n60             rows = tx.all(\n",
+    "origin": "baseline",
+    "rule": "B608",
+    "verdict": "FP",
+    "reason": "WHERE 结构来自固定筛选模板，column 来自代码内 title/category_tag 白名单，keyword 等外部值加入 params 绑定；动态拼接本身不构成这里所报告的 SQL 注入。",
+    "evidence": [
+      "analyze/Bandit/baseline_raw.json",
+      "project/tests/test_business.py::CatalogTests::test_search_combination_paging_ranges_and_wildcard_literals"
+    ]
+  }
+}

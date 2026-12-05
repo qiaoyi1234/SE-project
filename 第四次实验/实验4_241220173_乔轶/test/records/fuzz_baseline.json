@@ -1,0 +1,38 @@
+[
+  {
+    "id": "D1-unicode-invite",
+    "value": "\u0080",
+    "attempts_including_shrinking": 23,
+    "baseline": {
+      "kind": "exception",
+      "type": "TypeError",
+      "message": "comparing strings with non-ASCII characters is not supported",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 44, in outcome\n    function(value)\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 71, in invite\n    return app.account.register(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\account.py\", line 55, in register\n    and hmac.compare_digest(invitation, self.admin_invite),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: comparing strings with non-ASCII characters is not supported\n"
+    }
+  },
+  {
+    "id": "D2-offset-overflow",
+    "value": [
+      1574458429728725214,
+      6
+    ],
+    "attempts_including_shrinking": 754,
+    "baseline": {
+      "kind": "exception",
+      "type": "OverflowError",
+      "message": "Python int too large to convert to SQLite INTEGER",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 44, in outcome\n    function(value)\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 83, in paging\n    return app.search.search(actor, {\"page\": page, \"size\": size})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\search.py\", line 60, in search\n    rows = tx.all(\n           ^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\database.py\", line 184, in all\n    cursor = self.execute(sql, params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\database.py\", line 174, in execute\n    cursor.execute(sql, tuple(params))\nOverflowError: Python int too large to convert to SQLite INTEGER\n"
+    }
+  },
+  {
+    "id": "D3-json-nesting",
+    "value": 2998,
+    "attempts_including_shrinking": 37,
+    "baseline": {
+      "kind": "exception",
+      "type": "RecursionError",
+      "message": "maximum recursion depth exceeded while decoding a JSON object from a unicode string",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 44, in outcome\n    function(value)\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 39, in decode\n    return MarketHandler._body(BodyHarness(raw))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\http.py\", line 102, in _body\n    result = json.loads(data)\n             ^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\json\\__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\json\\decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\json\\decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string\n"
+    }
+  }
+]

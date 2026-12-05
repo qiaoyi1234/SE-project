@@ -1,0 +1,2 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" test/fuzz/replay_case.py --source fixed --case D1-unicode-invite
+Controlled business rejection: 403 管理员注册需要有效邀请码

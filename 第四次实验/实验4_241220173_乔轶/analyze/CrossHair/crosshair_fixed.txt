@@ -1,0 +1,4 @@
+C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\CrossHair\fixed_contracts.py:11: info: Confirmed over all paths.
+C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\CrossHair\fixed_contracts.py:24: info: Confirmed over all paths.
+C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\project\lab_mutants\fixed.py:20: info: Confirmed over all paths.
+C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\project\lab_mutants\fixed.py:25: info: Confirmed over all paths.

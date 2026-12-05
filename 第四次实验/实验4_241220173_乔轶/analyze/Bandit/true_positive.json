@@ -1,0 +1,53 @@
+{
+  "1": {
+    "id": "M1",
+    "CWE": "CWE-327",
+    "name": "hashlib",
+    "File": "./project/lab_mutants/security.py",
+    "Line": 9,
+    "At": "8 def weak_password(password: str) -> str:\n9     return hashlib.md5(password.encode()).hexdigest()\n10 \n",
+    "origin": "injected",
+    "rule": "B324",
+    "verdict": "TP",
+    "reason": "将 MD5 用于密码摘要，不适合密码保护。",
+    "repair": "fixed.password_digest 使用带 salt 的 PBKDF2-HMAC-SHA256。",
+    "evidence": [
+      "analyze/Bandit/mutants_raw.json",
+      "analyze/Bandit/repaired_mutants_raw.json"
+    ]
+  },
+  "2": {
+    "id": "M2",
+    "CWE": "CWE-330",
+    "name": "blacklist",
+    "File": "./project/lab_mutants/security.py",
+    "Line": 13,
+    "At": "12 def reservation_token() -> str:\n13     return str(random.randint(100000, 999999))\n14 \n",
+    "origin": "injected",
+    "rule": "B311",
+    "verdict": "TP",
+    "reason": "使用 random.randint 生成安全令牌，随机源不具备密码学强度且空间很小。",
+    "repair": "fixed.reservation_token 使用 secrets.token_urlsafe。",
+    "evidence": [
+      "analyze/Bandit/mutants_raw.json",
+      "analyze/Bandit/repaired_mutants_raw.json"
+    ]
+  },
+  "3": {
+    "id": "M3",
+    "CWE": "CWE-78",
+    "name": "subprocess_popen_with_shell_equals_true",
+    "File": "./project/lab_mutants/security.py",
+    "Line": 17,
+    "At": "16 def shell_search(keyword: str) -> bytes:\n17     return subprocess.check_output(\"echo \" + keyword, shell=True)\n",
+    "origin": "injected",
+    "rule": "B602",
+    "verdict": "TP",
+    "reason": "将外部 keyword 拼接到 shell 命令，存在命令注入风险。只做静态扫描，未执行该危险函数。",
+    "repair": "fixed.literal_search 使用 Python 字符串处理，不启动 shell。",
+    "evidence": [
+      "analyze/Bandit/mutants_raw.json",
+      "analyze/Bandit/repaired_mutants_raw.json"
+    ]
+  }
+}

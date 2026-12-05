@@ -1,0 +1,822 @@
+[
+  [
+    "一 实验概况与环境",
+    [
+      [
+        "p",
+        "姓名：乔轶　学号：241220173　实验日期：2026 年 12 月 3 日"
+      ],
+      [
+        "p",
+        "本实验以实验三的校园二手交易系统为对象，完成软件分析、软件测试和缺陷修复。实验四在现有 SE-project 大仓库中保存独立项目副本，实验三版本保持不变。基线提交为 2c4e8d28104d314a5ea23db65c97fb0819fbf720。"
+      ],
+      [
+        "p",
+        "本报告为本地验收版。分析、测试和修复已在本地完成；按照先本地确认、暂不推送的安排，GitHub Actions 云端运行与成功截图仍待推送后补齐，当前材料尚不是最终提交版。"
+      ],
+      [
+        "table",
+        [
+          "项目",
+          "实际环境与选择"
+        ],
+        [
+          [
+            "操作系统",
+            "Windows-11-10.0.26300-SP0"
+          ],
+          [
+            "语言与数据库",
+            "Python 3.12.6，JavaScript 浏览器界面，临时 SQLite 数据库"
+          ],
+          [
+            "静态分析",
+            "Bandit 1.9.4"
+          ],
+          [
+            "模型分析",
+            "Codex 当前会话，读取关键源码；未另行调用模型 API"
+          ],
+          [
+            "形式化分析",
+            "CrossHair 0.0.115，Z3 solver 4.15.4.0，PEP 316 契约"
+          ],
+          [
+            "测试与覆盖率",
+            "pytest 9.2.0，pytest-cov 7.1.0，coverage 7.18.0"
+          ],
+          [
+            "生成式模糊测试",
+            "Hypothesis 6.170.27"
+          ],
+          [
+            "其他验证",
+            "Ruff 0.17.6，Python 编译，JavaScript 语法检查，pyz 构建"
+          ]
+        ],
+        [
+          110,
+          385
+        ]
+      ],
+      [
+        "h",
+        "材料结构"
+      ],
+      [
+        "code",
+        "实验4_241220173_乔轶/\n  实验报告.pdf\n  project/    修复后的可运行项目与 CI 配置副本\n  analyze/    原始分析输出及 true_positive.json、false_positive.json\n  test/       测试脚本、失败输入、日志、覆盖率、JUnit\n  report/     可编辑报告和报告生成脚本"
+      ],
+      [
+        "p",
+        "本次测试使用独立临时数据库，不读取个人演示数据；数据库验证限于 SQLite，未将实验三的 MySQL 性能结果重复作为本次结果。"
+      ]
+    ]
+  ],
+  [
+    "二 静态分析 Bandit",
+    [
+      [
+        "p",
+        "按照 Bandit 官方配置方式，使用 YAML 排除测试及临时目录，以 -c 显式加载配置，通过 JSON 保存全部原始输出。分别扫描实验三基线、修复后的正常应用、植入安全样例及其修复版本，没有添加 nosec 或跳过检测规则来消除告警。"
+      ],
+      [
+        "code",
+        "python -m bandit -r analyze/baseline/market `\n  -c analyze/Bandit/bandit.yaml -f json `\n  -o analyze/Bandit/baseline_raw.json\npython -m bandit -r project/lab_mutants/security.py -f json\npython -m bandit -r project/market -f json"
+      ],
+      [
+        "p",
+        "基线应用产生 15 条告警，植入样例产生 4 条。依照手册每个工具至多核验五项的要求，选择三条植入告警和两条基线告警。其余 14 条保留原始结果，未自动归类。"
+      ],
+      [
+        "table",
+        [
+          "报告",
+          "规则与位置",
+          "核验结果"
+        ],
+        [
+          [
+            "M1",
+            "B324，security.py:9",
+            "将 MD5 用于密码摘要，不适合密码保护。"
+          ],
+          [
+            "M2",
+            "B311，security.py:13",
+            "使用 random.randint 生成安全令牌，随机源不具备密码学强度且空间很小。"
+          ],
+          [
+            "M3",
+            "B602，security.py:17",
+            "将外部 keyword 拼接到 shell 命令，存在命令注入风险。只做静态扫描，未执行该危险函数。"
+          ],
+          [
+            "FP-B1",
+            "B608，database.py:193",
+            "insert 的 table 和 values 键来自内部服务调用的常量，外部值以 placeholders 和绑定参数传入；未发现请求输入控制 SQL 标识符的调用路径。"
+          ],
+          [
+            "FP-B2",
+            "B608，search.py:59",
+            "WHERE 结构来自固定筛选模板，column 来自代码内 title/category_tag 白名单，keyword 等外部值加入 params 绑定；动态拼接本身不构成这里所报告的 SQL 注入。"
+          ]
+        ],
+        [
+          45,
+          125,
+          325
+        ]
+      ],
+      [
+        "h",
+        "误报分析与重新扫描"
+      ],
+      [
+        "p",
+        "两项 B608 告警主要依据字符串构造 SQL 的语法模式，未完整追踪标识符来源。insert 的表名和字段来自内部调用；search 的列名、条件结构来自固定模板，外部值通过占位符绑定。结合调用路径与检索测试，这两项在当前项目中判定为误报。"
+      ],
+      [
+        "p",
+        "修复样例改用 PBKDF2、secrets 和内部字符串处理，重新扫描 repaired_mutants_raw.json 为零告警。正常应用修复后仍有 15 条原始告警；本实验没有把尚未核验的告警一概判为误报，也没有宣称整个应用已没有安全问题。"
+      ]
+    ]
+  ],
+  [
+    "三 大语言模型分析",
+    [
+      [
+        "p",
+        "使用 Codex 当前会话分析关键源码，包括 account、http、common、database、search、audit、catalog、credit、states，以及 trade 的期限守卫，同时检查两项植入逻辑。prompt_and_review.md 整理本轮任务说明与结论，不冒充完整聊天导出，也不填写不可核实的外部模型版本。"
+      ],
+      [
+        "h",
+        "提示设计"
+      ],
+      [
+        "p",
+        "请以实验三为基线，检查账号注册与会话验证、HTTP JSON 边界、SQL 整数范围、商品角色和所有者守卫。每个候选缺陷应给出源码位置、触发输入、错误行为、影响及修复办法；区分原有缺陷与植入缺陷，不因内部 SQL 拼接就直接认定注入；通过真实请求、回归测试或形式化反例核验结论，不把局部验证扩大为整体正确性证明。"
+      ],
+      [
+        "table",
+        [
+          "编号",
+          "源码位置",
+          "经运行核验的结果"
+        ],
+        [
+          [
+            "D1",
+            "account.py:55",
+            "非 ASCII str 触发 TypeError，真实 HTTP 基线两种请求均 500，修复后 403。"
+          ],
+          [
+            "D2",
+            "search.py:64",
+            "路由 ID 与乘积 OFFSET 未覆盖数据库 BIGINT 边界，真实 HTTP 三种请求 500，修复后 400。"
+          ],
+          [
+            "D3",
+            "http.py:102",
+            "过深 JSON 抛 RecursionError，基线真实 HTTP 500，修复后 400。"
+          ],
+          [
+            "M4",
+            "rules.py:6",
+            "截止时刻 now == deadline 时错误放行，单元反例与 CrossHair 一致。"
+          ],
+          [
+            "M5",
+            "rules.py:11",
+            "角色与所有者条件被 or 连接，非卖家也可能放行。"
+          ]
+        ],
+        [
+          45,
+          115,
+          335
+        ]
+      ],
+      [
+        "h",
+        "结果检查"
+      ],
+      [
+        "p",
+        "本次选择的五项报告均通过实际输入或反例确认，记录在 true_positive.json；false_positive.json 保留空对象。零误报仅描述这五项选择报告，不能据此推出模型整体误报率、漏报率或可靠性。"
+      ],
+      [
+        "p",
+        "D1-D3 通过基线与修复版的相同 HTTP 请求比较，M4-M5 通过直接单元反例和 CrossHair 交叉核验。模型对其余植入安全样例的检测能力未计入本次五项统计。"
+      ]
+    ]
+  ],
+  [
+    "四 形式化工具 CrossHair",
+    [
+      [
+        "p",
+        "数据库事务、HTTP 与线程不适合直接作为本项目的符号执行入口，因此选择支持 Python 的 CrossHair，用 PEP 316 契约约束无副作用的关键规则，底层使用 Z3 寻找反例。验证范围包括从查询代码逐字提取的 OFFSET 算术表达式、两项植入守卫及修复实现。"
+      ],
+      [
+        "code",
+        "def baseline_offset(page: int, size: int) -> int:\n    \"\"\"\n    pre: 1 <= page <= 2**63 - 1\n    pre: 1 <= size <= 100\n    post: 0 <= __return__ <= 2**63 - 1\n    \"\"\"\n    return (page - 1) * size"
+      ],
+      [
+        "code",
+        "python -m crosshair check analyze/CrossHair/baseline_contracts.py `\n  --analysis_kind=PEP316 --report_all --per_condition_timeout=10\npython -m crosshair check analyze/CrossHair/fixed_contracts.py `\n  project/lab_mutants/fixed.py --analysis_kind=PEP316 `\n  --report_all --per_condition_timeout=15"
+      ],
+      [
+        "table",
+        [
+          "对象",
+          "实际反例"
+        ],
+        [
+          [
+            "D2 偏移范围",
+            "page=4611686018427387906，size=2，结果为 9223372036854775810，超过 signed BIGINT。"
+          ],
+          [
+            "M4 截止条件",
+            "deadline_open(0, 0) 错误返回 True。"
+          ],
+          [
+            "M5 权限条件",
+            "owner == actor 且 role 不是 SELLER 时仍返回 True。"
+          ]
+        ],
+        [
+          100,
+          395
+        ]
+      ],
+      [
+        "p",
+        "修复偏移契约直接调用生产 page_offset：正常返回应精确等于 (page-1)*size；溢出应触发 BusinessError，适配器用 -1 表示正常拒绝。另验证实际 OwnerGuard 和两项植入逻辑的修复版本。四项契约均输出 Confirmed over all paths。"
+      ],
+      [
+        "p",
+        "该确认仅适用于列出的契约、前置条件和符号执行模型，没有验证数据库、网络、线程或整个交易系统，不能描述为系统整体形式化证明。"
+      ]
+    ]
+  ],
+  [
+    "五 植入缺陷与工具比较",
+    [
+      [
+        "p",
+        "手册中的内存泄漏、重复释放等是缺陷示例。Python 项目不手工管理堆内存，本实验选择适合项目语言的安全及业务逻辑缺陷。植入样例位于 project/lab_mutants，正常应用不导入；危险 shell 函数只扫描、未执行。"
+      ],
+      [
+        "table",
+        [
+          "编号",
+          "主动植入的缺陷",
+          "本次确认检出的工具"
+        ],
+        [
+          [
+            "M1",
+            "密码摘要改为 MD5，CWE-327。",
+            "Bandit B324"
+          ],
+          [
+            "M2",
+            "安全令牌使用 random.randint，CWE-330。",
+            "Bandit B311"
+          ],
+          [
+            "M3",
+            "用户输入拼接 shell=True，CWE-78。",
+            "Bandit B602"
+          ],
+          [
+            "M4",
+            "截止条件由 < 改为 <=，CWE-193。",
+            "Codex，CrossHair"
+          ],
+          [
+            "M5",
+            "角色与所有者条件由 and 改为 or，CWE-863。",
+            "Codex，CrossHair"
+          ]
+        ],
+        [
+          40,
+          280,
+          175
+        ]
+      ],
+      [
+        "table",
+        [
+          "工具",
+          "选择报告",
+          "TP",
+          "FP",
+          "选择告警误报比例"
+        ],
+        [
+          [
+            "Bandit",
+            "5",
+            "3",
+            "2",
+            "40%"
+          ],
+          [
+            "ChatGPT",
+            "5",
+            "5",
+            "0",
+            "0%"
+          ],
+          [
+            "CrossHair",
+            "3",
+            "3",
+            "0",
+            "0%"
+          ]
+        ],
+        [
+          100,
+          85,
+          55,
+          55,
+          200
+        ]
+      ],
+      [
+        "p",
+        "比例使用 FP/(TP+FP)，只反映选择告警的核验情况。未统计全部真实阴性，不能计算分类意义的 FP/(FP+TN)，也不能据选择样本计算总体召回率。未核验的工具与缺陷组合应记为未评估，而不是未检出。"
+      ],
+      [
+        "p",
+        "Bandit 适合快速扫描危险 API，但动态 SQL 容易缺少上下文；模型能连接 HTTP、业务和数据库边界，但需要运行证据约束判断；CrossHair 能给出精确局部反例，但需要契约并限制副作用。类似 Python Web 项目适合将三者与可复现测试组合使用。"
+      ]
+    ]
+  ],
+  [
+    "六 单元测试与覆盖率",
+    [
+      [
+        "p",
+        "选择 JSON 对象输入解析作为重点子功能，以等价类和边界值方法测试正常对象、错误语法、非对象根节点、编码、引号转义及嵌套深度。test/unit/test_json_input.py 有 23 条参数化用例，超过手册要求的十条。"
+      ],
+      [
+        "table",
+        [
+          "测试组",
+          "用例数",
+          "预期输出与实际结果"
+        ],
+        [
+          [
+            "合法对象、嵌套、Unicode 与转义",
+            8,
+            "返回原对象，全部符合预期。"
+          ],
+          [
+            "错误语法、非对象、非法编码",
+            11,
+            "BusinessError 400，全部符合预期。"
+          ],
+          [
+            "深度 1、64、65、1100",
+            4,
+            "1/64 接受，65/1100 拒绝，全部符合预期。"
+          ],
+          [
+            "有效及无效金额",
+            12,
+            "正确转为分或拒绝，全部通过。"
+          ],
+          [
+            "OFFSET 正常边界与乘积溢出",
+            5,
+            "正常精确计算，超界 400，全部通过。"
+          ],
+          [
+            "ID 上界与植入缺陷修复",
+            3,
+            "BIGINT 边界、守卫及安全修复样例通过。"
+          ]
+        ],
+        [
+          245,
+          50,
+          200
+        ]
+      ],
+      [
+        "p",
+        "新增确定性单元测试共 43 条；结合继承的 33 项回归测试、新增 6 项 HTTP 集成测试、3 项性质测试，pytest 共收集并通过 85 项测试，另有 11 个 unittest 子测试通过。JUnit 展开子测试后记录 96 个 testcase，统计口径不同。"
+      ],
+      [
+        "code",
+        "python -m pytest project/tests test/unit test/integration test/fuzz `\n  -c test/pytest.ini -v --hypothesis-show-statistics `\n  --cov=market.request_validation --cov-branch --cov-fail-under=80"
+      ],
+      [
+        "table",
+        [
+          "指标",
+          "实际结果"
+        ],
+        [
+          [
+            "语句覆盖",
+            "29/29，100%"
+          ],
+          [
+            "分支覆盖",
+            "16/16，100%"
+          ],
+          [
+            "缺失语句与分支",
+            "均为 0"
+          ],
+          [
+            "pytest 最终结果",
+            "85 passed，11 subtests passed，47.44 s"
+          ]
+        ],
+        [
+          240,
+          255
+        ]
+      ],
+      [
+        "p",
+        "覆盖率限定于 market.request_validation，不代表整个项目达到 100%。HTML、JSON、JUnit、原始日志和逐用例 CSV 均保存在 test。"
+      ],
+      [
+        "image",
+        "test/records/screenshots/coverage.png",
+        "图 1　实际覆盖率 HTML 页面的浏览器截图。"
+      ]
+    ]
+  ],
+  [
+    "七 集成测试与真实 HTTP 对比",
+    [
+      [
+        "p",
+        "采用自底向上的集成方法，组合数据库、业务服务、审计、通知和真实 HTTP 服务器。服务器绑定本机随机空闲端口，通过 HTTPConnection 发请求，不绕过路由或会话。继承的 HTTP 测试覆盖登录与 CSRF、越权拒绝、预约至交付完成、超时扫描等，本次新增六项边界集成测试。"
+      ],
+      [
+        "p",
+        "按助教新增规定复核，同一条完整交易流程测试实际调用 account、catalog、trade、credit、notify、audit 六个业务模块，另涉及 HTTP、状态机和数据库。模块之间通过真实调用协作，满足一组至少五个模块；运行时追踪记录保存在 test/records/integration_modules.json。"
+      ],
+      [
+        "table",
+        [
+          "新增测试",
+          "预期与实际"
+        ],
+        [
+          [
+            "非 ASCII 邀请码",
+            "无效值返回 403，通过。"
+          ],
+          [
+            "非 ASCII CSRF",
+            "无效值返回 403，通过。"
+          ],
+          [
+            "产品、订单、通知、预约超界 ID",
+            "均返回 400，通过。"
+          ],
+          [
+            "商品及日志的组合分页溢出",
+            "均返回 400，通过。"
+          ],
+          [
+            "中文配置邀请码与输入匹配",
+            "管理员注册 201，通过。"
+          ],
+          [
+            "5000 层 JSON 后健康检查",
+            "请求 400，健康检查仍为 200，通过。"
+          ]
+        ],
+        [
+          260,
+          235
+        ]
+      ],
+      [
+        "h",
+        "相同畸形请求的前后结果"
+      ],
+      [
+        "table",
+        [
+          "请求",
+          "基线实际",
+          "修复预期 / 实际"
+        ],
+        [
+          [
+            "D1_unicode_invite",
+            "500",
+            "403 / 403"
+          ],
+          [
+            "D1_non_ascii_csrf",
+            "500",
+            "403 / 403"
+          ],
+          [
+            "D2_big_id",
+            "500",
+            "400 / 400"
+          ],
+          [
+            "D2_product_offset",
+            "500",
+            "400 / 400"
+          ],
+          [
+            "D2_audit_offset",
+            "500",
+            "400 / 400"
+          ],
+          [
+            "D3_json_depth",
+            "500",
+            "400 / 400"
+          ]
+        ],
+        [
+          270,
+          90,
+          135
+        ]
+      ],
+      [
+        "p",
+        "六组请求在基线均进入 500 分支，修复后返回预期 400/403。test/reproduce_http.py 在两个源码目录分别运行，响应 JSON 与完整异常堆栈均已保存。两版 HTTP 主进程均未退出，健康接口仍可访问。"
+      ],
+      [
+        "p",
+        "本地应用界面的真实截图见本报告附录，原图保存在 test/records/screenshots/application.png。"
+      ]
+    ]
+  ],
+  [
+    "八 模糊测试与异常复现",
+    [
+      [
+        "p",
+        "使用 Hypothesis 生成式模糊测试，直接调用 Python 项目的业务与 JSON 解析边界。本实验没有使用或宣称使用 AFL++ 覆盖率引导插桩。失败判据为非预期 Python 异常；BusinessError 400/403 是正常拒绝。"
+      ],
+      [
+        "p",
+        "分别生成 Unicode 邀请码、BIGINT 范围内的页码与页大小组合、1-10000 层 JSON。find 使用 derandomize=True、database=None、max_examples=2000，寻找并缩减失败输入。以下为本次保存结果，不宣称其是数学意义的全局最小反例。"
+      ],
+      [
+        "table",
+        [
+          "目标",
+          "保存输入",
+          "异常",
+          "尝试数"
+        ],
+        [
+          [
+            "D1-unicode-invite",
+            "'\\x80'",
+            "TypeError",
+            "23"
+          ],
+          [
+            "D2-offset-overflow",
+            "[1574458429728725214, 6]",
+            "OverflowError",
+            "754"
+          ],
+          [
+            "D3-json-nesting",
+            "2998",
+            "RecursionError",
+            "37"
+          ]
+        ],
+        [
+          130,
+          195,
+          110,
+          60
+        ]
+      ],
+      [
+        "p",
+        "尝试数含搜索和缩减调用，不等于互不重复的样例数。JSON 触发深度依赖 Python 实现和调用栈；真实 HTTP 对比另采用 5000 层输入，未将初次猜测深度当作实验结论。"
+      ],
+      [
+        "table",
+        [
+          "独立测试进程重放",
+          "基线退出码",
+          "修复退出码"
+        ],
+        [
+          [
+            "D1 TypeError",
+            "1",
+            "0"
+          ],
+          [
+            "D2 OverflowError",
+            "1",
+            "0"
+          ],
+          [
+            "D3 RecursionError",
+            "1",
+            "0"
+          ]
+        ],
+        [
+          275,
+          110,
+          110
+        ]
+      ],
+      [
+        "p",
+        "三个基线测试驱动均因未捕获异常终止，保留了 traceback；修复版正常拒绝输入并以 0 退出。这是独立测试驱动的异常终止，HTTP 服务主进程没有退出，也没有原生段错误。"
+      ],
+      [
+        "code",
+        "python test/fuzz/discover.py --source baseline\npython test/fuzz/discover.py --source fixed\npython test/fuzz/reproduce_crashes.py"
+      ],
+      [
+        "p",
+        "修复后对 JSON 往返、金额无非预期异常、偏移精确且有界三项性质各执行 300 个有效通过样例，共 900 个。JSON 生成时 23 个无效候选被工具丢弃，不是产品失败。corpus 保存缩减输入和请求体，records 保存异常堆栈、响应及重放退出码。"
+      ]
+    ]
+  ],
+  [
+    "九 缺陷定位与修复",
+    [
+      [
+        "p",
+        "本实验修复三类原有缺陷 D1-D3，不将主动植入样例当作原本存在的业务错误。修复前源码保存在 analyze/baseline，其 SHA256 清单可用于检查未被改写；修复后的应用在 project。"
+      ],
+      [
+        "table",
+        [
+          "缺陷",
+          "定位与原因",
+          "修复及验证"
+        ],
+        [
+          [
+            "D1 验证字符串",
+            "account.register / authenticate 直接 compare_digest 非 ASCII str，触发 TypeError。",
+            "邀请码按 UTF-8 字节比较；CSRF 先验证 ASCII。错误值 403，正确中文邀请码可注册。"
+          ],
+          [
+            "D2 SQL 整数边界",
+            "http 路径 ID 直接 int；search/audit 未限制 OFFSET 乘积。",
+            "ID 统一 integer；新增 page_offset 校验最终偏移。HTTP、性质测试与符号契约通过。"
+          ],
+          [
+            "D3 JSON 嵌套",
+            "http._body 直接递归解码，未处理 RecursionError。",
+            "新增 json_object，扫描引号、转义与容器深度，限制 64 层并处理残余递归异常。23 个边界用例与 300 个对象性质样例通过。"
+          ]
+        ],
+        [
+          75,
+          195,
+          225
+        ]
+      ],
+      [
+        "h",
+        "实现要点"
+      ],
+      [
+        "code",
+        "hmac.compare_digest(invitation.encode(\"utf-8\"),\n                    self.admin_invite.encode(\"utf-8\"))\n\nitem_id = integer(match[1], \"资源 ID\")\n\ndef page_offset(page: int, size: int) -> int:\n    offset = (page - 1) * size\n    require(0 <= offset <= 2**63 - 1, \"分页位置超出有效范围\", 400)\n    return offset"
+      ],
+      [
+        "p",
+        "五项植入样例分别给出修复版本：PBKDF2 替代 MD5，secrets 替代普通随机数，内部处理替代 shell 拼接，期限改为严格小于，角色及所有者条件改为 and。正常 market 包不引用这些样例；构建脚本只打包 market，pyz 不包含 lab_mutants。"
+      ],
+      [
+        "p",
+        "修复后 Python 编译、Ruff、JavaScript 语法检查与 pyz 构建通过。原有 33 项测试通过，继续验证交易状态、并发预约、事务回滚、审计不可修改和权限隔离等原功能。"
+      ]
+    ]
+  ],
+  [
+    "十 持续集成配置 上",
+    [
+      [
+        "p",
+        "工作流名为 Lab4 analysis and tests。实际生效文件位于现有 SE-project 大仓库根目录 .github/workflows/ci.yml，project/.github/workflows/ci.yml 保存完全一致的材料副本，无需创建新远程仓库。"
+      ],
+      [
+        "p",
+        "工作流在 main 的 push、面向 main 的 pull_request 和手动触发时运行。使用 Ubuntu、Python 3.12 和固定依赖，工作目录指向第四次实验提交根目录。下面两页合起来为完整工作流，保留关键配置注释。"
+      ],
+      [
+        "code",
+        "# This file belongs at the ROOT of the existing SE-project repository.\nname: Lab4 analysis and tests\non:\n  push:\n    branches: [main]  # Run after an approved push to the existing repository.\n  pull_request:\n    branches: [main]\n  workflow_dispatch:  # Allow manual reruns after the workflow has been pushed.\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    defaults:\n      run:\n        working-directory: 第四次实验/实验4_241220173_乔轶\n    env:\n      PYTHONPATH: project\n      PYTHONUTF8: '1'\n    steps:\n      - name: Checkout existing repository\n        uses: actions/checkout@v4\n      - name: Set up Python 3.12\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - name: Install experiment tools\n        run: python -m pip install -r project/requirements-lock.txt\n      - name: Compile and lint application\n        run: |\n          python -m compileall -q project/market\n          python -m ruff check project/market"
+      ],
+      [
+        "p",
+        "requirements-lock.txt 固定本次实际安装的依赖版本，PYTHONPATH 指向 project，使继承测试和实验四测试使用同一修复版代码。"
+      ]
+    ]
+  ],
+  [
+    "十一 持续集成配置 下",
+    [
+      [
+        "code",
+        "          node --check project/market/web/app.js\n      - name: Run all unit integration and generative tests\n        # All inherited and new tests run. JSON branch coverage is gated at 80%.\n        run: >-\n          python -m pytest project/tests test/unit test/integration test/fuzz\n          -c test/pytest.ini -v --hypothesis-show-statistics\n          --junitxml=test/records/ci-junit.xml\n          --cov=market.request_validation --cov-branch\n          --cov-report=term-missing --cov-report=xml:test/records/ci-coverage.xml\n          --cov-fail-under=80\n      - name: Verify integrated flow spans six business modules\n        run: python test/integration/trace_modules.py\n      - name: Check repaired formal contracts\n        run: >-\n          python -m crosshair check analyze/CrossHair/fixed_contracts.py\n          project/lab_mutants/fixed.py --analysis_kind=PEP316\n          --report_all --per_condition_timeout=15\n      - name: Upload test evidence\n        if: always()  # Keep diagnostic evidence even when a test fails.\n        uses: actions/upload-artifact@v4\n        with:\n          name: lab4-test-evidence\n          path: |\n            第四次实验/实验4_241220173_乔轶/test/records/ci-*.xml\n            第四次实验/实验4_241220173_乔轶/test/records/integration_modules.json"
+      ],
+      [
+        "p",
+        "测试步骤覆盖全部继承与新增用例，并对目标子功能设置 80% 的覆盖门槛；随后运行四项修复契约。最后上传 JUnit 与覆盖率 XML，失败时也保留诊断材料。"
+      ],
+      [
+        "h",
+        "云端运行与截图状态"
+      ],
+      [
+        "p",
+        "当前遵循先本地确认、暂不推送的安排，未执行 git commit 或 git push，未触发远程 Actions。本地相同核心命令通过，YAML 和工作目录已检查，但不等同于 GitHub 托管环境运行成功。"
+      ],
+      [
+        "p",
+        "本人本地确认并授权推送后，应在现有仓库 Actions 打开该工作流，确认触发事件、任务及所有步骤成功，补充真实成功截图、运行链接和提交哈希。本报告未用本地截图或绘制的绿色对勾替代手册要求的远程成功截图。"
+      ]
+    ]
+  ],
+  [
+    "十二 大模型辅助与复现说明",
+    [
+      [
+        "p",
+        "在这次实验中，我使用了 Codex 辅助理解实验要求、审查项目代码、配置分析工具、编写测试脚本和形式化契约，然后根据分析与测试结果定位、修复缺陷。此外，大模型还帮助我整理了工具的真实报告与误报记录、配置 GitHub Actions，最后根据我提供的预期内容，组织最终实验报告的内容。"
+      ],
+      [
+        "p",
+        "对于大模型生成的结果，我没有只依据文字说明判断它说的是否正确，而是让它实际运行工具和测试，并保留原始日志、异常堆栈及修复前后的对比结果。比如，最初选取的 JSON 嵌套深度没有在当前 Python 环境中触发预期异常，因此我扩大了输入范围，通过实际运行确定了能够复现问题的输入。新增集成测试也曾因测试夹具初始化方式不正确而失败，随后根据异常堆栈修正，并重新执行完整测试。对于静态工具报告的疑似 SQL 注入问题，也结合参数绑定和调用路径进行检查，没有直接将所有告警认定为真实缺陷。"
+      ],
+      [
+        "p",
+        "通过这次实验，我体会到大模型能够提高代码审查、测试设计和材料整理的效率，但生成的代码和分析结论仍然需要验证。使用时应明确需求、输入边界和预期结果；如果结果不符合预期，就提供具体的失败输入和错误信息，让模型针对问题修改，再通过测试检查修改是否有效。同时，也需要注意结论的适用范围，不能把局部覆盖率或部分测试通过理解为整个系统已经没有缺陷。"
+      ],
+      [
+        "h",
+        "本地运行与复现"
+      ],
+      [
+        "code",
+        "cd project\npython -m market --port 8084 --seed-demo\n# From the submission root, using the lab virtual environment:\npython test/run_lab.py --stage all"
+      ],
+      [
+        "p",
+        "Windows 可双击 project/run.cmd，在浏览器打开 http://127.0.0.1:8084。演示账号 admin、seller、buyer，密码均为 Demo12345。根目录一键验证.cmd 可重新执行分析和测试；report 中保存可编辑 HTML 与生成脚本。"
+      ],
+      [
+        "h",
+        "参考资料与证据"
+      ],
+      [
+        "p",
+        "实验手册：上级目录《实验四：软件分析、测试与修复》PDF，第 1-5 页。证据：analyze 中各工具 raw 输出和 TP/FP JSON；test/records 中 all_tests.txt、junit.xml、coverage.json、HTTP、模糊与进程重放记录；test/test_case_results.csv 为展开后的逐用例结果。"
+      ],
+      [
+        "p",
+        "官方文档（访问日期 2026-12-03）：Bandit Configuration，https://bandit.readthedocs.io/en/latest/config.html；CrossHair Contracts，https://crosshair.readthedocs.io/en/stable/contracts.html；Hypothesis API，https://hypothesis.readthedocs.io/en/latest/reference/api.html；pytest-cov Reporting，https://pytest-cov.readthedocs.io/en/latest/reporting.html；GitHub Building and testing Python，https://docs.github.com/en/actions/tutorials/build-and-test-code/python。"
+      ],
+      [
+        "p",
+        "补齐真实 Actions 成功截图和链接后，以实验4_241220173_乔轶为压缩根目录，打包为同名 zip。手册截止时间为 2026 年 12 月 19 日 00:10。"
+      ]
+    ]
+  ],
+  [
+    "附录 本地运行界面",
+    [
+      [
+        "p",
+        "修复版使用独立临时演示数据运行，通过买家账号实际登录，商品列表正常显示。下图为浏览器原始截图，未重绘或替换数据。"
+      ],
+      [
+        "image",
+        "test/records/screenshots/application.png",
+        "图 2　实验四应用的真实本地浏览器界面。"
+      ]
+    ]
+  ]
+]

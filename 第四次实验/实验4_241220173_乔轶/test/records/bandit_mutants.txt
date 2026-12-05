@@ -1,0 +1,6 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" -m bandit -r project/lab_mutants/security.py -f json -o analyze/Bandit/mutants_raw.json
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[json]	INFO	JSON output written to file: analyze/Bandit/mutants_raw.json

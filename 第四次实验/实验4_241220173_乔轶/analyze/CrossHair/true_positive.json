@@ -1,0 +1,50 @@
+{
+  "1": {
+    "id": "D2",
+    "CWE": "CWE-20",
+    "name": "SqlOffsetBound",
+    "File": "analyze/CrossHair/baseline_contracts.py",
+    "Line": 10,
+    "At": "post: 0 <= __return__ <= 2**63 - 1",
+    "origin": "baseline_extraction",
+    "verdict": "TP",
+    "reason": "反例 baseline_offset(4611686018427387906, 2) 返回 9223372036854775810，超过 2**63-1。",
+    "evidence": [
+      "analyze/CrossHair/crosshair_baseline.txt",
+      "analyze/CrossHair/crosshair_fixed.txt"
+    ],
+    "scope": "Local pure-function contracts; no database/network/whole-program proof claimed."
+  },
+  "2": {
+    "id": "M4",
+    "CWE": "CWE-193",
+    "name": "DeadlineBoundary",
+    "File": "project/lab_mutants/rules.py",
+    "Line": 5,
+    "At": "\"\"\"post: __return__ == (now < deadline)\"\"\"",
+    "origin": "injected",
+    "verdict": "TP",
+    "reason": "反例 deadline_open(0,0) 错误返回 True。",
+    "evidence": [
+      "analyze/CrossHair/crosshair_mutants.txt",
+      "analyze/CrossHair/crosshair_fixed.txt"
+    ],
+    "scope": "Local pure-function contracts; no database/network/whole-program proof claimed."
+  },
+  "3": {
+    "id": "M5",
+    "CWE": "CWE-863",
+    "name": "OwnerGuardMutation",
+    "File": "project/lab_mutants/rules.py",
+    "Line": 10,
+    "At": "\"\"\"post: __return__ == (role == \"SELLER\" and owner == actor)\"\"\"",
+    "origin": "injected",
+    "verdict": "TP",
+    "reason": "非 SELLER 且 owner==actor 的符号反例错误返回 True。",
+    "evidence": [
+      "analyze/CrossHair/crosshair_mutants.txt",
+      "analyze/CrossHair/crosshair_fixed.txt"
+    ],
+    "scope": "Local pure-function contracts; no database/network/whole-program proof claimed."
+  }
+}

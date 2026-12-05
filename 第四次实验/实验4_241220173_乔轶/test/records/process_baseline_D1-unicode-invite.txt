@@ -1,0 +1,11 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" test/fuzz/replay_case.py --source baseline --case D1-unicode-invite
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\fuzz\replay_case.py", line 34, in <module>
+    invoke()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\fuzz\replay_case.py", line 29, in invoke
+    return app.account.register({"username":"caseadmin","password":"Test12345","role":"ADMIN","contact":"x","admin_invite":value})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\account.py", line 55, in register
+    and hmac.compare_digest(invitation, self.admin_invite),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported

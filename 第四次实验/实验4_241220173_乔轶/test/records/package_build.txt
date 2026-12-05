@@ -1,0 +1,6 @@
+{
+  "artifact": "campus-market.pyz",
+  "bytes": 44600,
+  "sha256": "e56d44e2356c9cffee96f8fd16bf6ccc77d76eb319f9375c5918f05876efad4b",
+  "command": "python dist/campus-market.pyz --seed-demo"
+}

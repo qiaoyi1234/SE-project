@@ -1,0 +1,729 @@
+{
+  "git_head": "2c4e8d28104d314a5ea23db65c97fb0819fbf720",
+  "git_commit_performed": false,
+  "git_push_performed": false,
+  "remote_ci_run_performed": false,
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 2157,
+      "sha256": "2e2532529f51d5b5eb952d6422316eebb395414ef1d4250fa599f536949ab5aa"
+    },
+    {
+      "path": "第四次实验/.gitattributes",
+      "bytes": 156,
+      "sha256": "86a50116a631311fdcb45986a053b11eb71ee29dfa2dba0a2fec3cc3107ccee4"
+    },
+    {
+      "path": "第四次实验/.gitignore",
+      "bytes": 168,
+      "sha256": "4f58cd907b002df10226f3aebf92d6cbce7fb36fdc5b85b5543f229fa6734ec2"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/README.md",
+      "bytes": 1984,
+      "sha256": "b6721ebcb51a22ae288c631dfc2c0ceb32182db4d751ea8d2ef52de2feb6c1ad"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/bandit.yaml",
+      "bytes": 134,
+      "sha256": "42bfbbbe5d3ee005574d338adea0a3b818f63df496443e6b79abdb17df4f6fc2"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/baseline_raw.json",
+      "bytes": 19578,
+      "sha256": "b6e720ac10c3b1a3dc04ca7f0e5fa10da8ce936d085ab38adee7591127232e6d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/false_positive.json",
+      "bytes": 1683,
+      "sha256": "774ae02b68b4ef73a36be547a3f2e2a7eb11a7fa8b9dc022a8de11696a859564"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/fixed_raw.json",
+      "bytes": 19650,
+      "sha256": "d137fca5285210d0f0a946d7c3df2e623653ab161ce424c1350c00285b49ec3a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/mutants_raw.json",
+      "bytes": 3822,
+      "sha256": "34bfa38fa5b6ed4a3f3ec199a924d86e714dabeab27ff7dcf9ff83a35366ef1b"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/repaired_mutants_raw.json",
+      "bytes": 776,
+      "sha256": "f64426734798f4a1a3e15d6aaecb451419aab609f14de996d68e8ef5f4718077"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/true_positive.json",
+      "bytes": 1969,
+      "sha256": "637f742f46ea656a12e731647a0070b5e5fa5040862d7c9ebe5cc2dfcca18564"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/ChatGPT/false_positive.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/ChatGPT/prompt_and_review.md",
+      "bytes": 3232,
+      "sha256": "bd3a10130965f8abc59a36b32764e9cf6b7b7954e1c57d2cf6b1d13384a04e1b"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/ChatGPT/true_positive.json",
+      "bytes": 2745,
+      "sha256": "a701e53c1c1e8b7359e757ac60068b0240965b043a1ee13bd58ab5a42a886b5e"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/baseline_contracts.py",
+      "bytes": 356,
+      "sha256": "3dc1ec0565a4ac841cb59f6cd3f16babbba5d0dd68dd898e52deea98b24c38a2"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/crosshair_baseline.txt",
+      "bytes": 495,
+      "sha256": "1152641036896a04c734bf4fe496d46e90d5ebf8c26a14aaf823b74dd1b95e2f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/crosshair_fixed.txt",
+      "bytes": 704,
+      "sha256": "bbccb987ee421dda95a36cc769a03ab450e1e163d90dc7366d8a569c1e83d9aa"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/crosshair_mutants.txt",
+      "bytes": 670,
+      "sha256": "59f2f92d4651162edb16fcc9bfe2cd6481c21b27e738326414467306c7475df7"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/false_positive.json",
+      "bytes": 4,
+      "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/fixed_contracts.py",
+      "bytes": 1051,
+      "sha256": "e7f72655c4b0a79f8c5cd3dbbb480aae2d4948d1a2b14a68a15ecc226864fc11"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/CrossHair/true_positive.json",
+      "bytes": 1743,
+      "sha256": "d4b182bb73e6063d88ac4289fe65f46cbabab0d150bc0ebfe30ebdbb8d3e3b95"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/__init__.py",
+      "bytes": 93,
+      "sha256": "5d29caf8a3f26b81edeb13da582ddf7051f63201f5c17772ee921363ceac8591"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/__main__.py",
+      "bytes": 2147,
+      "sha256": "1d458ab90bc844943228e04a80cbdfd6e5e3b2c29f872676092d08f50f0e65dc"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/account.py",
+      "bytes": 6578,
+      "sha256": "150f166557e5c4c0c06bee5282aacc657b8e104594ee6b3013075117b7bf097d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/application.py",
+      "bytes": 5846,
+      "sha256": "33896380e5f3ca8b794fabcf8ffa1426598298202290241e3dbda46363cb6d5c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/audit.py",
+      "bytes": 4560,
+      "sha256": "6a7244cbb716c8780a3ffd5531d99431344dbc5582730832d84f7b4abda67128"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/catalog.py",
+      "bytes": 9386,
+      "sha256": "0ec94d5e493bfa46251023695526c6341e08e68ac13ec37efdeb7d6b75093ff9"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/common.py",
+      "bytes": 3535,
+      "sha256": "e3d1ddf5199cdb465ed812626ad7009b3141c44f9ad31b4ee4bdea7505eafa25"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/credit.py",
+      "bytes": 10630,
+      "sha256": "aee62730bd079f785f7f24e9791994345d41e1575b28a4a04827c842b50bfe28"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/database.py",
+      "bytes": 14201,
+      "sha256": "e1bdee447c54bb5b973d6218600b73a5262c9424a2c39ad921b483eaff70d63a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/http.py",
+      "bytes": 13607,
+      "sha256": "6feb8df2ca482d27e1ffabd85593a19b753eaa512681b5147ad240ee565f176d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/notify.py",
+      "bytes": 1745,
+      "sha256": "cb039299b6bc5d5947d4df6d8f562ce63683976a727437da8516cd2dfd720355"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/search.py",
+      "bytes": 4445,
+      "sha256": "cccf86de0a0c0e465fdd41862e7026a2548526109c4f9dc7f047525fd5554f4d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/states.py",
+      "bytes": 3458,
+      "sha256": "4c7a441ade605b7a974cdfd30dd7602174265a586e149aff7cf970c6c9d341f7"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/trade.py",
+      "bytes": 19841,
+      "sha256": "6a899f246dbc4b3c77f10fa39f89f8ca329fc77ecf1e7df9f5ee24b33f67f775"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/web/app.js",
+      "bytes": 29136,
+      "sha256": "993346268496f0b8a9ac2f08056ea0b343dc5fd87ead19d2851d76dd66313fe9"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/web/index.html",
+      "bytes": 494,
+      "sha256": "e757e49fbedce3edbe421a353b8ef89c95d9293083e806de2e7f93f9ca78f0b0"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline/market/web/style.css",
+      "bytes": 11408,
+      "sha256": "cf5f1997d32d6c0f8283b28fd747c5ef2f98ff255282147d84e1d02049cb1868"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline_manifest.json",
+      "bytes": 1705,
+      "sha256": "f8b7c5fc81e711d194a64c54734c3893d564b46f5e42f1554fd1f5e9e58de7de"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/repair.patch",
+      "bytes": 11403,
+      "sha256": "cc1e7a3ed5b296772bc9c36b5f0c2198b99a50369c715d61a36917642a489c68"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/analyze/tool_comparison.json",
+      "bytes": 732,
+      "sha256": "cad4a28e09d6814cf3c286e61678ccbf01ff8893847d6661c75e9a00e666ec9d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/.github/workflows/ci.yml",
+      "bytes": 2157,
+      "sha256": "2e2532529f51d5b5eb952d6422316eebb395414ef1d4250fa599f536949ab5aa"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/README.md",
+      "bytes": 1467,
+      "sha256": "9c59dbbeaa2ef6a2804b49eabf967f896ce7302791fb3037ccde93724efb29a0"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/lab_mutants/__init__.py",
+      "bytes": 80,
+      "sha256": "88af64899d81b17e5508f8feb881d79b63e92abe4703bbcf4b4a68cae90fb69f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/lab_mutants/fixed.py",
+      "bytes": 707,
+      "sha256": "1f69fd7d2726aba605e2ef158d6b2b6a76d70998b6378c032d044925fd5b007f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/lab_mutants/rules.py",
+      "bytes": 383,
+      "sha256": "1962ba48a57bb273361aff73f585debaa2ef8cc2111f106af7ae18570d982ff9"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/lab_mutants/security.py",
+      "bytes": 431,
+      "sha256": "f6afff0204186d38b8bc2107d93113bfd3fd7d871e8f438ec6cffb92e8531e17"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/__init__.py",
+      "bytes": 93,
+      "sha256": "5d29caf8a3f26b81edeb13da582ddf7051f63201f5c17772ee921363ceac8591"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/__main__.py",
+      "bytes": 2147,
+      "sha256": "1d458ab90bc844943228e04a80cbdfd6e5e3b2c29f872676092d08f50f0e65dc"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/account.py",
+      "bytes": 6977,
+      "sha256": "2d7d939227f168136531dee6ce48b5c84cf4886c440e35d0afd4e2ff5fd3fbac"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/application.py",
+      "bytes": 5846,
+      "sha256": "33896380e5f3ca8b794fabcf8ffa1426598298202290241e3dbda46363cb6d5c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/audit.py",
+      "bytes": 4713,
+      "sha256": "28510cfccb5e14dbb78651834c27949bb0c85cdc1bb386027408328f766b9423"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/catalog.py",
+      "bytes": 9386,
+      "sha256": "0ec94d5e493bfa46251023695526c6341e08e68ac13ec37efdeb7d6b75093ff9"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/common.py",
+      "bytes": 3911,
+      "sha256": "cf3c8f9e70f1ed1cb05c98c87726e886d06777639d0f2b16532ebf79e0b17fee"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/credit.py",
+      "bytes": 10630,
+      "sha256": "aee62730bd079f785f7f24e9791994345d41e1575b28a4a04827c842b50bfe28"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/database.py",
+      "bytes": 14201,
+      "sha256": "e1bdee447c54bb5b973d6218600b73a5262c9424a2c39ad921b483eaff70d63a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/http.py",
+      "bytes": 13809,
+      "sha256": "55c29e266b60665b07099399f178abddebcd78f6bbf4cf7750721f7a23ae7210"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/notify.py",
+      "bytes": 1745,
+      "sha256": "cb039299b6bc5d5947d4df6d8f562ce63683976a727437da8516cd2dfd720355"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/request_validation.py",
+      "bytes": 1193,
+      "sha256": "b2fcc6ec25505211bac95f07e091181af11740a68f8e0c944149148f685a9b44"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/search.py",
+      "bytes": 4593,
+      "sha256": "bdd1c4365f6abb18ac4ced2663c428ce3668731f8080694760df0bf8233802f2"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/states.py",
+      "bytes": 3458,
+      "sha256": "4c7a441ade605b7a974cdfd30dd7602174265a586e149aff7cf970c6c9d341f7"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/trade.py",
+      "bytes": 19841,
+      "sha256": "6a899f246dbc4b3c77f10fa39f89f8ca329fc77ecf1e7df9f5ee24b33f67f775"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/web/app.js",
+      "bytes": 29455,
+      "sha256": "362b6ae2d3b784edf900147972c594134cca3f9c1a2b244372811c5b8d20cf99"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/web/index.html",
+      "bytes": 494,
+      "sha256": "e757e49fbedce3edbe421a353b8ef89c95d9293083e806de2e7f93f9ca78f0b0"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/market/web/style.css",
+      "bytes": 11408,
+      "sha256": "cf5f1997d32d6c0f8283b28fd747c5ef2f98ff255282147d84e1d02049cb1868"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/pyproject.toml",
+      "bytes": 587,
+      "sha256": "61c2dab0e3ac417ad30f163e93ba39af08861df610411867f0a6e873b92a0f36"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/requirements-dev.txt",
+      "bytes": 13,
+      "sha256": "29100f9a45e4c8d96555d5d9b34f1a42e44fbb7ec48406b1b267bd45530b0512"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/requirements-lab.txt",
+      "bytes": 183,
+      "sha256": "9745502279f44fb3c1ff554d3eeb84b96db3ee78ca5880beb3ef362774492ae0"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/requirements-lock.txt",
+      "bytes": 7077,
+      "sha256": "5ef8e589c9658e6ec54e69e099963ffc51b130310534a70f39544aa7cecb1cd9"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/requirements-mysql.txt",
+      "bytes": 15,
+      "sha256": "717df355044876c89125a135b47595ca5732eeaa670a13fb2e0b9feb6b4badd8"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/run.cmd",
+      "bytes": 120,
+      "sha256": "bfa74ad436ded2ac3d92ef7cdfb90ce35327ae5c965f8684bfedf33405cdedba"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/run.ps1",
+      "bytes": 208,
+      "sha256": "373d33f9ad8609125dd8018e8aae81ae99ac9fce574c457783cd330eb6fe4d53"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tests/__init__.py",
+      "bytes": 44,
+      "sha256": "23b0a6147dcab1274bba802d7423110dcf0909bfd90656fe6b5a4c63621d7d69"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tests/support.py",
+      "bytes": 3330,
+      "sha256": "e9864d6a2934a22b51cff52ddd56a6aa8137bd1155e2d2d5a59b2e19e7b9d32f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tests/test_business.py",
+      "bytes": 22228,
+      "sha256": "0b37559118f235cbc53376ec075e53b60279e0f27306ed7be7e09d09834bf085"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tests/test_http.py",
+      "bytes": 6297,
+      "sha256": "fef844a86578d505f48fa8f89fe0e12a73032dc1aa6b5f234597a576835140c4"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tools/benchmark.py",
+      "bytes": 10573,
+      "sha256": "10707bdc8392eaee1764f0ad66df6c4156eafe10fa2fcc5c1400a65182b9a6e8"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tools/build.py",
+      "bytes": 1189,
+      "sha256": "853ac1e2f091b8ed139a78270c1be06626082bf6ef3c0981a027ca6b6bf5219c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tools/count_source.py",
+      "bytes": 1986,
+      "sha256": "7bec50bc9c1acc63b49bdedbb843873d5ae2f4e6054dd097e98aeccf7c9ad34c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tools/smoke_build.py",
+      "bytes": 1848,
+      "sha256": "061c1143c3a51e207561b8e3aa65c8212d5e57e0ae6314be0a78c75c5a310f3a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/project/tools/verify.py",
+      "bytes": 404,
+      "sha256": "13f018d6f8c54da2a20058c604b1706ad2bbd2e8c4434519f4d50a54d0b57f4c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/README.md",
+      "bytes": 993,
+      "sha256": "6bbae33caa5175af32704e130e394c191889b753799e7db2c6ff3395a74b3a62"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/collect_results.py",
+      "bytes": 6303,
+      "sha256": "99e48f68dd960e032a7dbfb8496bd9b16d57f93338fa15d477de5b2fedddcb10"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/render_report.py",
+      "bytes": 26456,
+      "sha256": "28f7b013a62ab476170e90002e1d6c7fcb9c3832604e37cf7929adaf995cd8fa"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/report_content.json",
+      "bytes": 31635,
+      "sha256": "9b346504bee0283efe861a0b32782d376bd8a0f7865eb19ab86a51f0013deaf8"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/实验报告_可编辑.html",
+      "bytes": 26350,
+      "sha256": "b3f7aa8ed8ddf4583525f11ff17930a6e5a13d1b111faf0abc9bff6eda983529"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/ci_status.json",
+      "bytes": 227,
+      "sha256": "74e687778a80cbed5cbf4e6f6129e52039efec5ac8301f2556f5465e4a2bc5af"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/conftest.py",
+      "bytes": 257,
+      "sha256": "43e77aaa7c407b6c5855310958ad0a6bc6224f2902e833b15dab42dacfe588f7"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/final_check.py",
+      "bytes": 5673,
+      "sha256": "41250687ae4aa0781932d0ba6522e455f1cecd0a5513cc5a71f8e5854fbcd2fa"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/corpus/D1-unicode-invite.json",
+      "bytes": 1311,
+      "sha256": "7f5dfacc9d082c62188d0bb509c0b4060209d2305dc3590cb8ec428bed04fb0c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/corpus/D2-offset-overflow.json",
+      "bytes": 1936,
+      "sha256": "5dc75cdd7bcaff39b312c2216810d87420f4a6b2f97fe139f4a6830113eebf48"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/corpus/D3-json-nesting.body",
+      "bytes": 17989,
+      "sha256": "aa3f375196a11450792fd6f13fd95ef075db575d68167b61c2568f4446f29477"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/corpus/D3-json-nesting.json",
+      "bytes": 1974,
+      "sha256": "34a635e44936e9e6d6a92e3eda0c48242abfeff71d2dde492463ae1fc6b2cc0a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/discover.py",
+      "bytes": 5350,
+      "sha256": "ae2f2e4ed4104ced8845ca7288ed1b1d435eaf31e8eb7f69c7cee8ed8b395c93"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/replay_case.py",
+      "bytes": 1909,
+      "sha256": "c0e5239cb3d465e6bb038313f516a0dc17f991c2f6a83424b67b9435e8b311c3"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/reproduce_crashes.py",
+      "bytes": 1355,
+      "sha256": "71eff24a5b67968fd9103464d40f1d4397f3b6de80b8e4f0c7ac0af6880a68ce"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/test_properties.py",
+      "bytes": 1757,
+      "sha256": "9a71869d70e9f4610d7d3fd0112eca0a886d27fce501ff405895f6d92cab6b65"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/integration/test_http_regressions.py",
+      "bytes": 3758,
+      "sha256": "fd7785bcbe092761a19a5acd48de3ae215bdfc256b532f148cb03f6283645757"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/pytest.ini",
+      "bytes": 145,
+      "sha256": "3c01e5aa72ad4a2f7ed5561660db903461cd5c6fc336fe118300e8c1c79a6f0d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/all_tests.txt",
+      "bytes": 11769,
+      "sha256": "c53a9c33a12b992831b25d61b0bc11b15f6715e9f144336e70c6da5c58d6f236"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/artifact_smoke.txt",
+      "bytes": 409,
+      "sha256": "2b746631a0de3b5d9c80d21f2e3aa05e072ef2a0ff2eefaf49e10b583cbc0b19"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/bandit_baseline.txt",
+      "bytes": 465,
+      "sha256": "2f4f4e4336134de575d24b29d3accee6b321777be6da4835b8b8942eb746e9c3"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/bandit_fixed.txt",
+      "bytes": 450,
+      "sha256": "07b6a65132f7bfc495c3bdf07860d3d41b538ad5abf36c28b1368e189125a8b6"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/bandit_mutants.txt",
+      "bytes": 441,
+      "sha256": "3351ef687eb1aa213bea0f18acef2f6b984dba718d692c4d9c0ac283f9402a27"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/bandit_repaired_mutants.txt",
+      "bytes": 453,
+      "sha256": "c8270ead7e9d8139a714e0082aeb7d054a7b74d61175531d1db1931c2a6ac96a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/compilation.txt",
+      "bytes": 150,
+      "sha256": "49bc3990c75c3e9c46a538be59bd09b1ea1690db22283f5b3eda4220d3f0b010"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/coverage.json",
+      "bytes": 3611,
+      "sha256": "5195d9fb828d561df488c40b7fad66eab62438efc76ba7583ce499000427f9ac"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/crash_process_replay.json",
+      "bytes": 1185,
+      "sha256": "7c9b7f79f0393600f8436bc342ec9b4aef377643567575e202e66a1dde2b7171"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/crosshair_baseline.txt",
+      "bytes": 494,
+      "sha256": "90470fce4c949d8a9b0e8f9263d74adb7c02679ce78f7ed5de26812708d9bb24"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/crosshair_fixed.txt",
+      "bytes": 974,
+      "sha256": "8fcc9090d0266ec929127aac74810093b9a1d0897de104a9e4ea40d77c1da0f7"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/crosshair_mutants.txt",
+      "bytes": 668,
+      "sha256": "f3098e2310aaf28fcc3d3f6905f25e226fbc1077fce6f1504d613a051424d29c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/execution_analysis.json",
+      "bytes": 5831,
+      "sha256": "6364ba55da13940a53548a8358bc9423deb4bc789a2f4358bde29aa081bc00c7"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/execution_tests.json",
+      "bytes": 2414,
+      "sha256": "c4e9642e82db073670f21ef15f9e092bf41f47783e20581fb0a5ac9c67ecd8c8"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/final_local_verification.json",
+      "bytes": 844,
+      "sha256": "a4591dd6dba4f93203aaa1fef00706eee4367526455b3006384f0c1a600f0f7e"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/fuzz_baseline.json",
+      "bytes": 5305,
+      "sha256": "fbe7bf9896880ce346daee8c41cafce27cbaa2d88185465f23a2beb3f91299be"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/fuzz_discovery.txt",
+      "bytes": 323,
+      "sha256": "c1628f5e9374c08b770508e3adc409d6624be366d0793ba4c2bc729eba547fd5"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/fuzz_fixed.json",
+      "bytes": 688,
+      "sha256": "51c88bcc90a10c8ddd3b2f567e21774c43a041ba407d6a1e4da639489d10aeef"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/fuzz_replay_fixed.txt",
+      "bytes": 290,
+      "sha256": "6a682ea2b8e27d3ceadd61f786ba9db3dd1d8895e9679c97c4d81bfb5428bf7d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/http_baseline.json",
+      "bytes": 1454,
+      "sha256": "e269b590973880bfeab063d80d7260233d7056a5cd8a7cc944a0b311d95c61bc"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/http_baseline.txt",
+      "bytes": 7415,
+      "sha256": "9e3883a9020521e8475c0be5171d3e5a53c7c3e2c4323ebfad9a4cff759b209e"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/http_fixed.json",
+      "bytes": 1399,
+      "sha256": "a1df6313835c2efe11feae7092078a88fa8dea690dc6c00e1a7d411d24b96b2b"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/http_fixed.txt",
+      "bytes": 286,
+      "sha256": "b5d04d5c15ac50f60b1c9289db44da95a757faf810a48cc79976843b8a0ab32a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/inherited_unittest.txt",
+      "bytes": 4956,
+      "sha256": "5451206778f566110e5c37b98aedf2ca8b71029f18e0e64a3e62336426c027a2"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/initial_fixture_failure.txt",
+      "bytes": 14956,
+      "sha256": "cde13462fc8ddd096b5f9ae06907f3f7e6bbd5470529e9295e6f6f6536089c1c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/javascript_syntax.txt",
+      "bytes": 63,
+      "sha256": "ace01abfdb362cfa1e0b24cb7f7bf8a67a0c5ced1b66184f3691813850915957"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/junit.xml",
+      "bytes": 11862,
+      "sha256": "37f1fc9d71b7001c53b1ee49d98a4ffb370520298246e6f8d806c1e34e5eea51"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/package_build.txt",
+      "bytes": 200,
+      "sha256": "830cb73dfa50c0c861973e38440c77831f6b01db924b0f4d93b9040db869fa3e"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/process_baseline_D1-unicode-invite.txt",
+      "bytes": 1201,
+      "sha256": "83521d06118840e7c719842ca6de517b0afea3648d06301dff993b1ed20a6ae3"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/process_baseline_D2-offset-overflow.txt",
+      "bytes": 1522,
+      "sha256": "b8d983e66c954d6dbb22f0c776578ff695dfc51df6a77dfbf6a735587d6dcfc6"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/process_baseline_D3-json-nesting.txt",
+      "bytes": 1669,
+      "sha256": "6fe690558cdc2ebb5e213b65dd3faea80b2ab4ae2ac8d046bf60f4490ed2d045"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/process_fixed_D1-unicode-invite.txt",
+      "bytes": 257,
+      "sha256": "d6d9c8c69bc8c7bb901d979c969c1ae0211bea6f7e01f972c3714dd8b77b3e94"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/process_fixed_D2-offset-overflow.txt",
+      "bytes": 252,
+      "sha256": "19fc6aa522f20593249c476c2210bdce21cb843d2c5018d156e102536c05f11d"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/process_fixed_D3-json-nesting.txt",
+      "bytes": 242,
+      "sha256": "a8c0e2a9ff1da141b2d0cb27f9c189dc37859ad7dabe98c7466281dd3ee6ae05"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/ruff.txt",
+      "bytes": 167,
+      "sha256": "08279f2d44a0f6c8c2d6eddd99716b4caf3735983104e0011eb7b8e3f29a813f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/application.png",
+      "bytes": 99772,
+      "sha256": "59f094a7d762be366e4af17cb5c9f602bb8c6b24cda9e283a6dd2dbc48d62843"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/coverage.png",
+      "bytes": 24686,
+      "sha256": "182cda9ff2c54f83919452ec0f525abeaac3ff178a9f6b6edf7aaa9a270fd7d6"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/reproduce_http.py",
+      "bytes": 4542,
+      "sha256": "5d1100d924383e01233fe362f19afef663beacce39b0670744b2281f8870e9f8"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/run_lab.py",
+      "bytes": 6158,
+      "sha256": "5049dae74578ce5a331dd36178502491f91693532298691f01d86df48714c767"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/test_case_results.csv",
+      "bytes": 6822,
+      "sha256": "09cc710ec0b6b77d3d1110d795d6f9c1ebbcceb1ea54b12b8df96437a441e9fd"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/unit/test_json_input.py",
+      "bytes": 1429,
+      "sha256": "1aecb5bbaed98a3cd834f92e0977365f5ee403431b016c2d06ba98fa81d3dcc8"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/unit/test_validation.py",
+      "bytes": 1830,
+      "sha256": "28b3a078178932b44641dcd8f51e366ee5f7529b5be91d6409de72ed568abdd2"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/一键验证.cmd",
+      "bytes": 580,
+      "sha256": "2c026a07c4cac505124899ac167272e505f981513ea330c6052512ec286d1cee"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/实验报告.pdf",
+      "bytes": 377490,
+      "sha256": "dfd49c604fd2ad9463f201aef5f2da77a0b7d0ba03c5435236e9da9a990a6525"
+    },
+    {
+      "path": "第四次实验/实验四：软件分析、测试与修复.pdf",
+      "bytes": 303416,
+      "sha256": "1081ed3ce22cde5dcf508d30ab0351b33788882d5413507875f245cbc4f40e5c"
+    }
+  ]
+}

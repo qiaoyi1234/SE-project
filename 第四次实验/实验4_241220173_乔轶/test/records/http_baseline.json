@@ -1,0 +1,66 @@
+{
+  "source": "baseline",
+  "process_survived": true,
+  "cases": [
+    {
+      "id": "D1_unicode_invite",
+      "expected": 500,
+      "actual": 500,
+      "response": {
+        "code": 500,
+        "message": "服务暂时不可用，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "id": "D1_non_ascii_csrf",
+      "expected": 500,
+      "actual": 500,
+      "response": {
+        "code": 500,
+        "message": "服务暂时不可用，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "id": "D2_big_id",
+      "expected": 500,
+      "actual": 500,
+      "response": {
+        "code": 500,
+        "message": "服务暂时不可用，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "id": "D2_product_offset",
+      "expected": 500,
+      "actual": 500,
+      "response": {
+        "code": 500,
+        "message": "服务暂时不可用，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "id": "D2_audit_offset",
+      "expected": 500,
+      "actual": 500,
+      "response": {
+        "code": 500,
+        "message": "服务暂时不可用，请稍后重试",
+        "data": null
+      }
+    },
+    {
+      "id": "D3_json_depth",
+      "expected": 500,
+      "actual": 500,
+      "response": {
+        "code": 500,
+        "message": "服务暂时不可用，请稍后重试",
+        "data": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "denominator": "FP/(TP+FP) among selected reports, not FPR=FP/(FP+TN); TN and complete recall are unknown.",
+  "baseline_bandit_raw_reports": 15,
+  "mutant_bandit_raw_reports": 4,
+  "bandit_unreviewed_reports": 14,
+  "tools": {
+    "Bandit": {
+      "selected_reports": 5,
+      "true_positive": 3,
+      "false_positive": 2,
+      "selected_report_false_alarm_fraction": 0.4
+    },
+    "ChatGPT": {
+      "selected_reports": 5,
+      "true_positive": 5,
+      "false_positive": 0,
+      "selected_report_false_alarm_fraction": 0.0
+    },
+    "CrossHair": {
+      "selected_reports": 3,
+      "true_positive": 3,
+      "false_positive": 0,
+      "selected_report_false_alarm_fraction": 0.0
+    }
+  }
+}

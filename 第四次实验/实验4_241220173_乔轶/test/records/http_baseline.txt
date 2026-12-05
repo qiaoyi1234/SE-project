@@ -1,0 +1,97 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" test/reproduce_http.py --source baseline
+Unhandled request error
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 110, in _handle
+    self._dispatch()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 146, in _dispatch
+    self._json(201, app.account.register(self._body()))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\account.py", line 55, in register
+    and hmac.compare_digest(invitation, self.admin_invite),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+D1_unicode_invite 500
+Unhandled request error
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 110, in _handle
+    self._dispatch()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 154, in _dispatch
+    actor = app.account.authenticate(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\account.py", line 127, in authenticate
+    require(hmac.compare_digest(row["csrf"], csrf), "请求验证失败，请刷新页面", 403)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+D1_non_ascii_csrf 500
+Unhandled request error
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 110, in _handle
+    self._dispatch()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 182, in _dispatch
+    result = app.search.detail(actor, item_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\search.py", line 87, in detail
+    row = tx.one(
+          ^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 178, in one
+    cursor = self.execute(sql, params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 174, in execute
+    cursor.execute(sql, tuple(params))
+OverflowError: Python int too large to convert to SQLite INTEGER
+D2_big_id 500
+Unhandled request error
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 110, in _handle
+    self._dispatch()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 174, in _dispatch
+    result = app.search.search(actor, query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\search.py", line 60, in search
+    rows = tx.all(
+           ^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 184, in all
+    cursor = self.execute(sql, params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 174, in execute
+    cursor.execute(sql, tuple(params))
+OverflowError: Python int too large to convert to SQLite INTEGER
+D2_product_offset 500
+Unhandled request error
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 110, in _handle
+    self._dispatch()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 249, in _dispatch
+    result = app.audit.query(actor, query)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\audit.py", line 63, in query
+    rows = tx.all(
+           ^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 184, in all
+    cursor = self.execute(sql, params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\database.py", line 174, in execute
+    cursor.execute(sql, tuple(params))
+OverflowError: Python int too large to convert to SQLite INTEGER
+D2_audit_offset 500
+Unhandled request error
+Traceback (most recent call last):
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 110, in _handle
+    self._dispatch()
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 149, in _dispatch
+    token, csrf, user = app.account.login(self._body())
+                                          ^^^^^^^^^^^^
+  File "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\analyze\baseline\market\http.py", line 102, in _body
+    result = json.loads(data)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\乔轶\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string
+D3_json_depth 500

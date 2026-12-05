@@ -1,0 +1,33 @@
+{
+  "workflow": {
+    "syntax_checked": true,
+    "root_copy_equal": true,
+    "working_directory_exists": true,
+    "remote_run_performed": false
+  },
+  "baseline_snapshot": {
+    "files_verified": 17,
+    "baseline_commit": "2c4e8d28104d314a5ea23db65c97fb0819fbf720"
+  },
+  "javascript_syntax": {
+    "exit_code": 0
+  },
+  "artifact": {
+    "sha256": "e56d44e2356c9cffee96f8fd16bf6ccc77d76eb319f9375c5918f05876efad4b",
+    "bytes": 44600,
+    "contains_mutants": false
+  },
+  "artifact_smoke": {
+    "health_status": 200,
+    "javascript_status": 200,
+    "login_status": 200,
+    "products_status": 200,
+    "products_total": 5,
+    "lab4_label_verified": true
+  },
+  "submission_materials": {
+    "three_tool_tp_fp_pairs_valid": true,
+    "report_pdf_exists": true,
+    "cloud_screenshot_pending": true
+  }
+}

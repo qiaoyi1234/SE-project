@@ -1,0 +1,10 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.cmd text eol=crlf
+*.pdf binary
+*.png binary
+实验4_241220173_乔轶/analyze/baseline/** -text

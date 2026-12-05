@@ -1,0 +1,8 @@
+# Actual tool versions for this experiment, Python 3.12
+pytest==9.2.0
+pytest-cov==7.1.0
+hypothesis==6.170.27
+bandit==1.9.4
+crosshair-tool==0.0.115
+ruff==0.17.6
+PyMySQL==1.2.4

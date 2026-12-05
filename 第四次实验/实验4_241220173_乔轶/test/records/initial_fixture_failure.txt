@@ -1,0 +1,209 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" -m pytest project/tests test/unit test/integration test/fuzz -c test/pytest.ini -v --hypothesis-show-statistics --junitxml=test/records/junit.xml --cov=market.request_validation --cov-branch --cov-report=term-missing --cov-report=json:test/records/coverage.json --cov-report=html:test/records/coverage_html --cov-fail-under=80
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, cov-7.1.0
+collecting ... collected 85 items
+
+test\test_business.py::AccountTests::test_admin_registration_requires_invitation PASSED [  1%]
+test\test_business.py::AccountTests::test_five_failures_lock_even_correct_password_then_expire PASSED [  2%]
+test\test_business.py::AccountTests::test_registration_uniqueness_hash_and_session PASSED [  3%]
+test\test_business.py::AccountTests::test_success_resets_consecutive_failures PASSED [  4%]
+test\test_business.py::CatalogTests::test_all_fifteen_rules_and_every_other_state_action_rejected PASSED [  5%]
+test\test_business.py::CatalogTests::test_price_validation_and_ownership 
+test\test_business.py::CatalogTests::test_price_validation_and_ownership PASSED [  7%]
+test\test_business.py::CatalogTests::test_review_reject_resubmit_and_terminal_product PASSED [  8%]
+test\test_business.py::CatalogTests::test_search_combination_paging_ranges_and_wildcard_literals PASSED [  9%]
+test\test_business.py::CatalogTests::test_seller_offline_republish_requires_review PASSED [ 10%]
+test\test_business.py::TradeTests::test_admin_deleting_active_reservation_closes_order_and_releases PASSED [ 11%]
+test\test_business.py::TradeTests::test_cancel_before_confirmation_and_rebook PASSED [ 12%]
+test\test_business.py::TradeTests::test_complete_flow_and_terminal_immutability PASSED [ 14%]
+test\test_business.py::TradeTests::test_contacts_are_visible_only_to_parties_and_reclaimed_on_end PASSED [ 15%]
+test\test_business.py::TradeTests::test_failure_rolls_back_product_order_notifications_and_audit PASSED [ 16%]
+test\test_business.py::TradeTests::test_order_cancel_in_both_open_states_releases_unique_key PASSED [ 17%]
+test\test_business.py::TradeTests::test_product_offline_and_deletion_cascade PASSED [ 18%]
+test\test_business.py::TradeTests::test_racing_confirmation_and_cancel_leave_consistent_aggregate PASSED [ 20%]
+test\test_business.py::TradeTests::test_twenty_concurrent_reservations_exactly_one_wins PASSED [ 21%]
+test\test_business.py::TradeTests::test_unique_index_also_protects_direct_insert PASSED [ 22%]
+test\test_business.py::TimeoutCreditAuditTests::test_audit_scope_notifications_and_database_immutability PASSED [ 23%]
+test\test_business.py::TimeoutCreditAuditTests::test_calendar_month_boundaries PASSED [ 24%]
+test\test_business.py::TimeoutCreditAuditTests::test_duplicate_report_counts_once_and_retains_history PASSED [ 25%]
+test\test_business.py::TimeoutCreditAuditTests::test_old_violations_do_not_count_in_sliding_window PASSED [ 27%]
+test\test_business.py::TimeoutCreditAuditTests::test_order_timeout_releases_contact_and_unique_key PASSED [ 28%]
+test\test_business.py::TimeoutCreditAuditTests::test_persistence_survives_application_restart PASSED [ 29%]
+test\test_business.py::TimeoutCreditAuditTests::test_reservation_timeout_boundary_notifies_and_is_idempotent PASSED [ 30%]
+test\test_business.py::TimeoutCreditAuditTests::test_sliding_window_ban_permissions_expiry_and_early_unban PASSED [ 31%]
+test\test_business.py::TimeoutCreditAuditTests::test_statistics_use_exact_completed_and_published_scopes PASSED [ 32%]
+test\test_http.py::HTTPTests::test_complete_flow_over_http_and_duplicate_submission PASSED [ 34%]
+test\test_http.py::HTTPTests::test_direct_role_escalation_and_peer_data_denied PASSED [ 35%]
+test\test_http.py::HTTPTests::test_missing_session_csrf_and_cross_origin_rejected PASSED [ 36%]
+test\test_http.py::HTTPTests::test_static_health_and_malformed_json PASSED [ 37%]
+test\test_http.py::HTTPTests::test_timer_automatically_expires_without_manual_scan PASSED [ 38%]
+test\unit\test_json_input.py::test_valid_objects[value0] PASSED          [ 40%]
+test\unit\test_json_input.py::test_valid_objects[value1] PASSED          [ 41%]
+test\unit\test_json_input.py::test_valid_objects[value2] PASSED          [ 42%]
+test\unit\test_json_input.py::test_valid_objects[value3] PASSED          [ 43%]
+test\unit\test_json_input.py::test_valid_objects[value4] PASSED          [ 44%]
+test\unit\test_json_input.py::test_valid_objects[value5] PASSED          [ 45%]
+test\unit\test_json_input.py::test_valid_objects[value6] PASSED          [ 47%]
+test\unit\test_json_input.py::test_valid_objects[value7] PASSED          [ 48%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[] PASSED [ 49%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[{] PASSED [ 50%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[{"x":}] PASSED [ 51%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[[]] PASSED [ 52%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[null] PASSED [ 54%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[true] PASSED [ 55%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects["text"] PASSED [ 56%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[12] PASSED [ 57%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[\xff] PASSED [ 58%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[{"x":"\q"}] PASSED [ 60%]
+test\unit\test_json_input.py::test_reject_invalid_or_non_objects[}] PASSED [ 61%]
+test\unit\test_json_input.py::test_nesting_boundary[1-True] PASSED       [ 62%]
+test\unit\test_json_input.py::test_nesting_boundary[64-True] PASSED      [ 63%]
+test\unit\test_json_input.py::test_nesting_boundary[65-False] PASSED     [ 64%]
+test\unit\test_json_input.py::test_nesting_boundary[1100-False] PASSED   [ 65%]
+test\unit\test_validation.py::test_prices[0-0] PASSED                    [ 67%]
+test\unit\test_validation.py::test_prices[0.01-1] PASSED                 [ 68%]
+test\unit\test_validation.py::test_prices[99999999.99-9999999999] PASSED [ 69%]
+test\unit\test_validation.py::test_prices[1e2-10000] PASSED              [ 70%]
+test\unit\test_validation.py::test_invalid_prices[None] PASSED           [ 71%]
+test\unit\test_validation.py::test_invalid_prices[True] PASSED           [ 72%]
+test\unit\test_validation.py::test_invalid_prices[NaN] PASSED            [ 74%]
+test\unit\test_validation.py::test_invalid_prices[Infinity] PASSED       [ 75%]
+test\unit\test_validation.py::test_invalid_prices[-0.01] PASSED          [ 76%]
+test\unit\test_validation.py::test_invalid_prices[0.001] PASSED          [ 77%]
+test\unit\test_validation.py::test_invalid_prices[100000000] PASSED      [ 78%]
+test\unit\test_validation.py::test_invalid_prices[abc] PASSED            [ 80%]
+test\unit\test_validation.py::test_valid_offsets[1-100-0] PASSED         [ 81%]
+test\unit\test_validation.py::test_valid_offsets[2-12-12] PASSED         [ 82%]
+test\unit\test_validation.py::test_valid_offsets[9223372036854775807-1-9223372036854775806] PASSED [ 83%]
+test\unit\test_validation.py::test_overflow_offset[9223372036854775807-2] PASSED [ 84%]
+test\unit\test_validation.py::test_overflow_offset[9223372036854775807-100] PASSED [ 85%]
+test\unit\test_validation.py::test_integer_bigint_limits PASSED          [ 87%]
+test\unit\test_validation.py::test_seeded_guard_defects_and_fixes PASSED [ 88%]
+test\unit\test_validation.py::test_seeded_security_fixes_do_not_invoke_a_shell PASSED [ 89%]
+test\integration\test_http_regressions.py::BoundaryRegressionTests::test_big_ids_rejected_before_database_binding FAILED [ 90%]
+test\integration\test_http_regressions.py::BoundaryRegressionTests::test_deep_json_returns_400_over_real_http FAILED [ 91%]
+test\integration\test_http_regressions.py::BoundaryRegressionTests::test_derived_offset_rejected_for_products_and_logs FAILED [ 92%]
+test\integration\test_http_regressions.py::BoundaryRegressionTests::test_non_ascii_csrf_is_safe_rejection FAILED [ 94%]
+test\integration\test_http_regressions.py::BoundaryRegressionTests::test_unicode_admin_invite_is_safe_rejection FAILED [ 95%]
+test\integration\test_http_regressions.py::BoundaryRegressionTests::test_unicode_configured_admin_invite_can_match FAILED [ 96%]
+test\fuzz\test_properties.py::test_json_round_trip PASSED                [ 97%]
+test\fuzz\test_properties.py::test_price_never_leaks_unexpected_exception PASSED [ 98%]
+test\fuzz\test_properties.py::test_derived_offset_is_bounded_or_rejected PASSED [100%]
+
+================================== FAILURES ===================================
+____ BoundaryRegressionTests.test_big_ids_rejected_before_database_binding ____
+
+self = <test_http_regressions.BoundaryRegressionTests testMethod=test_big_ids_rejected_before_database_binding>
+
+    def setUp(self):
+>       super().setUp()
+        ^^^^^^^^^^^^^
+E       TypeError: super(type, obj): obj must be an instance or subtype of type
+
+project\tests\test_http.py:16: TypeError
+______ BoundaryRegressionTests.test_deep_json_returns_400_over_real_http ______
+
+self = <test_http_regressions.BoundaryRegressionTests testMethod=test_deep_json_returns_400_over_real_http>
+
+    def setUp(self):
+>       super().setUp()
+        ^^^^^^^^^^^^^
+E       TypeError: super(type, obj): obj must be an instance or subtype of type
+
+project\tests\test_http.py:16: TypeError
+_ BoundaryRegressionTests.test_derived_offset_rejected_for_products_and_logs __
+
+self = <test_http_regressions.BoundaryRegressionTests testMethod=test_derived_offset_rejected_for_products_and_logs>
+
+    def setUp(self):
+>       super().setUp()
+        ^^^^^^^^^^^^^
+E       TypeError: super(type, obj): obj must be an instance or subtype of type
+
+project\tests\test_http.py:16: TypeError
+________ BoundaryRegressionTests.test_non_ascii_csrf_is_safe_rejection ________
+
+self = <test_http_regressions.BoundaryRegressionTests testMethod=test_non_ascii_csrf_is_safe_rejection>
+
+    def setUp(self):
+>       super().setUp()
+        ^^^^^^^^^^^^^
+E       TypeError: super(type, obj): obj must be an instance or subtype of type
+
+project\tests\test_http.py:16: TypeError
+_____ BoundaryRegressionTests.test_unicode_admin_invite_is_safe_rejection _____
+
+self = <test_http_regressions.BoundaryRegressionTests testMethod=test_unicode_admin_invite_is_safe_rejection>
+
+    def setUp(self):
+>       super().setUp()
+        ^^^^^^^^^^^^^
+E       TypeError: super(type, obj): obj must be an instance or subtype of type
+
+project\tests\test_http.py:16: TypeError
+___ BoundaryRegressionTests.test_unicode_configured_admin_invite_can_match ____
+
+self = <test_http_regressions.BoundaryRegressionTests testMethod=test_unicode_configured_admin_invite_can_match>
+
+    def setUp(self):
+>       super().setUp()
+        ^^^^^^^^^^^^^
+E       TypeError: super(type, obj): obj must be an instance or subtype of type
+
+project\tests\test_http.py:16: TypeError
+- generated xml file: C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\实验4_241220173_乔轶\test\records\junit.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                                   Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------
+project\market\request_validation.py      29      0     16      0   100%
+----------------------------------------------------------------------------------
+TOTAL                                     29      0     16      0   100%
+Coverage HTML written to dir test/records/coverage_html
+Coverage JSON written to file test/records/coverage.json
+Required test coverage of 80% reached. Total coverage: 100.00%
+============================ Hypothesis Statistics ============================
+fuzz/test_properties.py::test_json_round_trip:
+
+  - during generate phase (15.67 seconds):
+    - Typical runtimes: ~ 0-128 ms, of which ~ 0-125 ms in data generation
+    - 300 passing, 0 failing, and 23 invalid test cases
+    - Events:
+      * 65.02%, Retried draw from text(characters(codec='utf-8'), max_size=30).filter(not_yet_in_unique_list) to satisfy filter
+      * 61.92%, Draw for recursive(one_of(none(), booleans(), integers(min_value=-100_000_000_000_000_000_000, max_value=100_000_000_000_000_000_000), text()), lambda c: st.lists(c, max_size=8) | st.dictionaries(st.text(max_size=30), c, max_size=8), min_leaves=None, max_leaves=40) exceeded max_leaves=40 and had to be retried
+
+  - Stopped because settings.max_examples=300
+
+
+fuzz/test_properties.py::test_price_never_leaks_unexpected_exception:
+
+  - during generate phase (0.42 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+fuzz/test_properties.py::test_derived_offset_is_bounded_or_rejected:
+
+  - during generate phase (0.32 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+=========================== short test summary info ===========================
+FAILED test\integration\test_http_regressions.py::BoundaryRegressionTests::test_big_ids_rejected_before_database_binding
+FAILED test\integration\test_http_regressions.py::BoundaryRegressionTests::test_deep_json_returns_400_over_real_http
+FAILED test\integration\test_http_regressions.py::BoundaryRegressionTests::test_derived_offset_rejected_for_products_and_logs
+FAILED test\integration\test_http_regressions.py::BoundaryRegressionTests::test_non_ascii_csrf_is_safe_rejection
+FAILED test\integration\test_http_regressions.py::BoundaryRegressionTests::test_unicode_admin_invite_is_safe_rejection
+FAILED test\integration\test_http_regressions.py::BoundaryRegressionTests::test_unicode_configured_admin_invite_can_match
+============== 6 failed, 79 passed, 7 subtests passed in 46.84s ===============

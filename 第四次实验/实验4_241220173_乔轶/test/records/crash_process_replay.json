@@ -1,0 +1,41 @@
+{
+  "meaning": "Baseline isolated test drivers terminate with uncaught Python exceptions (exit 1); not a server-process crash or native segmentation fault.",
+  "results": [
+    {
+      "case": "D1-unicode-invite",
+      "source": "baseline",
+      "exit_code": 1,
+      "log": "test/records/process_baseline_D1-unicode-invite.txt"
+    },
+    {
+      "case": "D1-unicode-invite",
+      "source": "fixed",
+      "exit_code": 0,
+      "log": "test/records/process_fixed_D1-unicode-invite.txt"
+    },
+    {
+      "case": "D2-offset-overflow",
+      "source": "baseline",
+      "exit_code": 1,
+      "log": "test/records/process_baseline_D2-offset-overflow.txt"
+    },
+    {
+      "case": "D2-offset-overflow",
+      "source": "fixed",
+      "exit_code": 0,
+      "log": "test/records/process_fixed_D2-offset-overflow.txt"
+    },
+    {
+      "case": "D3-json-nesting",
+      "source": "baseline",
+      "exit_code": 1,
+      "log": "test/records/process_baseline_D3-json-nesting.txt"
+    },
+    {
+      "case": "D3-json-nesting",
+      "source": "fixed",
+      "exit_code": 0,
+      "log": "test/records/process_fixed_D3-json-nesting.txt"
+    }
+  ]
+}

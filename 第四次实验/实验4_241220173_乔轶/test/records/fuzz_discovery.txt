@@ -1,0 +1,4 @@
+COMMAND: "C:\Users\乔轶\Desktop\Yi Qiao\课程资料\软件工程\实验\第四次实验\.venv\Scripts\python.exe" test/fuzz/discover.py --source baseline
+D1-unicode-invite '\x80' exception TypeError
+D2-offset-overflow (1574458429728725214, 6) exception OverflowError
+D3-json-nesting 2998 exception RecursionError

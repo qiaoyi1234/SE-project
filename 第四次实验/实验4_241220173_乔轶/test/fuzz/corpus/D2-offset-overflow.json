@@ -1,0 +1,14 @@
+{
+  "id": "D2-offset-overflow",
+  "value": [
+    1574458429728725214,
+    6
+  ],
+  "attempts_including_shrinking": 754,
+  "baseline": {
+    "kind": "exception",
+    "type": "OverflowError",
+    "message": "Python int too large to convert to SQLite INTEGER",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 44, in outcome\n    function(value)\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\test\\fuzz\\discover.py\", line 83, in paging\n    return app.search.search(actor, {\"page\": page, \"size\": size})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\search.py\", line 60, in search\n    rows = tx.all(\n           ^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\database.py\", line 184, in all\n    cursor = self.execute(sql, params)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\\u4e54\u8f76\\Desktop\\Yi Qiao\\\u8bfe\u7a0b\u8d44\u6599\\\u8f6f\u4ef6\u5de5\u7a0b\\\u5b9e\u9a8c\\\u7b2c\u56db\u6b21\u5b9e\u9a8c\\\u5b9e\u9a8c4_241220173_\u4e54\u8f76\\analyze\\baseline\\market\\database.py\", line 174, in execute\n    cursor.execute(sql, tuple(params))\nOverflowError: Python int too large to convert to SQLite INTEGER\n"
+  }
+}

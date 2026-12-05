@@ -1,0 +1,22 @@
+{
+  "git_baseline": "2c4e8d28104d314a5ea23db65c97fb0819fbf720",
+  "files": {
+    "market\\account.py": "150f166557e5c4c0c06bee5282aacc657b8e104594ee6b3013075117b7bf097d",
+    "market\\application.py": "33896380e5f3ca8b794fabcf8ffa1426598298202290241e3dbda46363cb6d5c",
+    "market\\audit.py": "6a7244cbb716c8780a3ffd5531d99431344dbc5582730832d84f7b4abda67128",
+    "market\\catalog.py": "0ec94d5e493bfa46251023695526c6341e08e68ac13ec37efdeb7d6b75093ff9",
+    "market\\common.py": "e3d1ddf5199cdb465ed812626ad7009b3141c44f9ad31b4ee4bdea7505eafa25",
+    "market\\credit.py": "aee62730bd079f785f7f24e9791994345d41e1575b28a4a04827c842b50bfe28",
+    "market\\database.py": "e1bdee447c54bb5b973d6218600b73a5262c9424a2c39ad921b483eaff70d63a",
+    "market\\http.py": "6feb8df2ca482d27e1ffabd85593a19b753eaa512681b5147ad240ee565f176d",
+    "market\\notify.py": "cb039299b6bc5d5947d4df6d8f562ce63683976a727437da8516cd2dfd720355",
+    "market\\search.py": "cccf86de0a0c0e465fdd41862e7026a2548526109c4f9dc7f047525fd5554f4d",
+    "market\\states.py": "4c7a441ade605b7a974cdfd30dd7602174265a586e149aff7cf970c6c9d341f7",
+    "market\\trade.py": "6a899f246dbc4b3c77f10fa39f89f8ca329fc77ecf1e7df9f5ee24b33f67f775",
+    "market\\__init__.py": "5d29caf8a3f26b81edeb13da582ddf7051f63201f5c17772ee921363ceac8591",
+    "market\\__main__.py": "1d458ab90bc844943228e04a80cbdfd6e5e3b2c29f872676092d08f50f0e65dc",
+    "market\\web\\app.js": "993346268496f0b8a9ac2f08056ea0b343dc5fd87ead19d2851d76dd66313fe9",
+    "market\\web\\index.html": "e757e49fbedce3edbe421a353b8ef89c95d9293083e806de2e7f93f9ca78f0b0",
+    "market\\web\\style.css": "cf5f1997d32d6c0f8283b28fd747c5ef2f98ff255282147d84e1d02049cb1868"
+  }
+}

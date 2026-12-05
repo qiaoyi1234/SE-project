@@ -1,0 +1,218 @@
+--- baseline/market/account.py
++++ project/market/account.py
+@@ -52,7 +52,9 @@
+             require(
+                 bool(self.admin_invite)
+                 and isinstance(invitation, str)
+-                and hmac.compare_digest(invitation, self.admin_invite),
++                and hmac.compare_digest(
++                    invitation.encode("utf-8"), self.admin_invite.encode("utf-8")
++                ),
+                 "管理员注册需要有效邀请码",
+                 403,
+             )
+@@ -124,7 +126,13 @@
+             )
+             require(row is not None, "登录已过期，请重新登录", 401)
+             if csrf is not None:
+-                require(hmac.compare_digest(row["csrf"], csrf), "请求验证失败，请刷新页面", 403)
++                require(
++                    isinstance(csrf, str)
++                    and csrf.isascii()
++                    and hmac.compare_digest(row["csrf"], csrf),
++                    "请求验证失败，请刷新页面",
++                    403,
++                )
+             return Actor(row["id"], row["username"], row["role"])
+ 
+     def logout(self, token):
+--- baseline/market/audit.py
++++ project/market/audit.py
+@@ -1,6 +1,6 @@
+ """Immutable operation records and narrowly scoped queries (M7)."""
+ 
+-from .common import integer, require, text
++from .common import integer, page_offset, require, text
+ 
+ 
+ class AuditAppService:
+@@ -55,6 +55,7 @@
+         require(not (start and end) or start <= end, "时间范围颠倒", 400)
+         page = integer(filters.get("page", 1), "页码")
+         size = integer(filters.get("size", 30), "每页数量", maximum=100)
++        offset = page_offset(page, size)
+         where = " AND ".join(conditions) or "1=1"
+         with self.db.transaction(write=False) as tx:
+             total = tx.one(f"SELECT COUNT(*) AS n FROM t_operation_log l WHERE {where}", params)[
+@@ -64,7 +65,7 @@
+                 "SELECT l.*, COALESCE(u.username, 'system') AS operator_name "
+                 "FROM t_operation_log l LEFT JOIN t_user u ON u.id=l.operator_id "
+                 f"WHERE {where} ORDER BY l.id DESC LIMIT ? OFFSET ?",
+-                [*params, size, (page - 1) * size],
++                [*params, size, offset],
+             )
+         return {"items": rows, "total": total, "page": page, "size": size}
+ 
+--- baseline/market/common.py
++++ project/market/common.py
+@@ -111,3 +111,10 @@
+     def get(self, tx, product_id): ...
+ 
+     def transition(self, tx, product, action, actor, reason=""): ...
++
++
++def page_offset(page: int, size: int) -> int:
++    """Keep derived SQL offsets inside signed BIGINT, not merely each operand."""
++    offset = (page - 1) * size
++    require(0 <= offset <= 2**63 - 1, "分页位置超出有效范围", 400)
++    return offset
+--- baseline/market/http.py
++++ project/market/http.py
+@@ -12,6 +12,7 @@
+ from urllib.parse import parse_qs, urlsplit
+ 
+ from .common import BusinessError, integer, require
++from .request_validation import json_object
+ 
+ LOGGER = logging.getLogger(__name__)
+ MAX_BODY = 6 * 1024 * 1024
+@@ -98,12 +99,7 @@
+             "请使用 JSON 请求",
+             415,
+         )
+-        try:
+-            result = json.loads(data)
+-        except (ValueError, UnicodeDecodeError):
+-            raise BusinessError("JSON 格式错误", 400) from None
+-        require(isinstance(result, dict), "请求内容必须是对象", 400)
+-        return result
++        return json_object(data)
+ 
+     def _handle(self):
+         try:
+@@ -177,7 +173,7 @@
+             else:
+                 raise BusinessError("方法不允许", 405)
+         elif match := re.fullmatch(r"/api/v1/products/(\d+)(?:/(\w+))?", path):
+-            item_id, action = int(match[1]), match[2]
++            item_id, action = integer(match[1], "资源 ID"), match[2]
+             if not action and method == "GET":
+                 result = app.search.detail(actor, item_id)
+             elif not action and method == "PATCH":
+@@ -201,7 +197,7 @@
+         elif path == "/api/v1/reservations" and method == "GET":
+             result = app.trade.list_reservations(actor)
+         elif match := re.fullmatch(r"/api/v1/reservations/(\d+)(?:/(\w+))?", path):
+-            item_id, action = int(match[1]), match[2]
++            item_id, action = integer(match[1], "资源 ID"), match[2]
+             if action == "confirm" and method == "POST":
+                 result = app.trade.confirm(actor, item_id)
+             elif action == "cancel" and method == "POST":
+@@ -219,26 +215,26 @@
+                 "cancel": app.trade.cancel_order,
+                 "complete": app.trade.complete,
+             }[match[2]]
+-            result = operation(actor, int(match[1]))
++            result = operation(actor, integer(match[1], "资源 ID"))
+         elif path == "/api/v1/notifications" and method == "GET":
+             result = app.notify.list(actor, unread=query.get("unread") == "1")
+         elif match := re.fullmatch(r"/api/v1/notifications/(\d+)/read", path):
+             require(method == "POST", "方法不允许", 405)
+-            result = app.notify.mark_read(actor, int(match[1]))
++            result = app.notify.mark_read(actor, integer(match[1], "资源 ID"))
+         elif path == "/api/v1/reports" and method == "GET":
+             result = app.credit.reports(actor)
+         elif path == "/api/v1/reports" and method == "POST":
+             result = app.credit.report(actor, self._body())
+         elif match := re.fullmatch(r"/api/v1/reports/(\d+)/handle", path):
+             require(method == "POST", "方法不允许", 405)
+-            result = app.credit.handle_report(actor, int(match[1]), self._body())
++            result = app.credit.handle_report(actor, integer(match[1], "资源 ID"), self._body())
+         elif path == "/api/v1/unban-requests" and method == "GET":
+             result = app.credit.unban_requests(actor)
+         elif path == "/api/v1/unban-requests" and method == "POST":
+             result = app.credit.request_unban(actor, self._body())
+         elif match := re.fullmatch(r"/api/v1/unban-requests/(\d+)/handle", path):
+             require(method == "POST", "方法不允许", 405)
+-            result = app.credit.handle_unban(actor, int(match[1]), self._body())
++            result = app.credit.handle_unban(actor, integer(match[1], "资源 ID"), self._body())
+         elif path == "/api/v1/violations" and method == "GET":
+             result = app.credit.violations(
+                 actor, integer(query["user_id"], "用户 ID") if query.get("user_id") else None
+--- baseline/market/request_validation.py
++++ project/market/request_validation.py
+@@ -0,0 +1,36 @@
++"""Bound the nesting of external JSON before invoking the recursive decoder."""
++
++import json
++
++from .common import BusinessError, require
++
++MAX_JSON_DEPTH = 64
++
++
++def json_object(data: bytes) -> dict:
++    """Decode one UTF-8 JSON object, rejecting excessive nesting with HTTP 400."""
++    try:
++        source = data.decode("utf-8")
++        depth = 0
++        quoted = False
++        escaped = False
++        for char in source:
++            if quoted:
++                if escaped:
++                    escaped = False
++                elif char == "\\":
++                    escaped = True
++                elif char == '"':
++                    quoted = False
++            elif char == '"':
++                quoted = True
++            elif char in "[{":
++                depth += 1
++                require(depth <= MAX_JSON_DEPTH, "JSON 嵌套层数过多", 400)
++            elif char in "]}":
++                depth -= 1
++        result = json.loads(source)
++    except (ValueError, UnicodeDecodeError, RecursionError):
++        raise BusinessError("JSON 格式错误", 400) from None
++    require(isinstance(result, dict), "请求内容必须是对象", 400)
++    return result
+--- baseline/market/search.py
++++ project/market/search.py
+@@ -1,6 +1,6 @@
+ """Read-only product search, paging and role-aware details (M3)."""
+ 
+-from .common import integer, money, require, text
++from .common import integer, money, page_offset, require, text
+ from .states import PRODUCT_LABELS
+ 
+ 
+@@ -54,6 +54,7 @@
+         require(lower in (None, "") or upper in (None, "") or lower <= upper, "价格区间颠倒", 400)
+         page = integer(filters.get("page", 1), "页码")
+         size = integer(filters.get("size", 12), "每页数量", maximum=100)
++        offset = page_offset(page, size)
+         where = " AND ".join(conditions)
+         with self.db.transaction(write=False) as tx:
+             total = tx.one(f"SELECT COUNT(*) AS n FROM t_product p WHERE {where}", params)["n"]
+@@ -61,7 +62,7 @@
+                 "SELECT p.*, u.username AS seller_name FROM t_product p "
+                 f"JOIN t_user u ON p.seller_id=u.id WHERE {where} "
+                 "ORDER BY p.created_at DESC, p.id DESC LIMIT ? OFFSET ?",
+-                [*params, size, (page - 1) * size],
++                [*params, size, offset],
+             )
+             images_by_product = {row["id"]: [] for row in rows}
+             if rows:
+--- baseline/market/web/app.js
++++ project/market/web/app.js
+@@ -91,7 +91,7 @@
+ function shell() {
+   const items = navigation();
+   const title = items.find(x => x[0] === view)?.[2] || "发现好物";
+-  root.innerHTML = `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-symbol">拾</span><span>拾光集<small>CAMPUS SECONDHAND</small></span></div><div class="nav-label">我的校园集市</div><nav class="nav" aria-label="主导航">${items.map(([key, icon, label]) => button(`<span class="symbol">${icon}</span>${label}`, "nav", key, "", key === view ? "active" : "")).join("")}</nav><div class="sidebar-foot">好物循环，生活常新。<br>校园二手交易系统 · 实验三</div></aside>
++  root.innerHTML = `<div class="shell"><aside class="sidebar"><div class="brand"><span class="brand-symbol">拾</span><span>拾光集<small>CAMPUS SECONDHAND</small></span></div><div class="nav-label">我的校园集市</div><nav class="nav" aria-label="主导航">${items.map(([key, icon, label]) => button(`<span class="symbol">${icon}</span>${label}`, "nav", key, "", key === view ? "active" : "")).join("")}</nav><div class="sidebar-foot">好物循环，生活常新。<br>校园二手交易系统 · 实验四</div></aside>
+     <main class="main"><header class="topbar"><div class="crumb">校园集市 &nbsp; / &nbsp; <strong>${title}</strong></div><div class="profile"><span class="avatar">${esc(user.username.slice(0, 1).toUpperCase())}</span><span>${esc(user.username)} · ${roleNames[user.role]}</span>${button("消息 <span id='unread'></span>", "nav", "messages", "", "quiet")}${button("退出", "logout", "", "", "quiet")}</div></header><div class="workspace">${user.is_banned ? `<div class="notice">账号封禁至 ${stamp(user.banned_until)}。你仍可登录、搜索和申请提前解封。</div>` : ""}<div id="page"><p class="loading">正在读取数据…</p></div></div></main></div>`;
+ }
+ function heading(title, sub, action = "") { return `<div class="page-head"><div><h1>${title}</h1><p class="muted">${sub}</p></div>${action}</div>`; }
