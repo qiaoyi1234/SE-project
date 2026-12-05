@@ -4,7 +4,7 @@
     [
       [
         "p",
-        "姓名：乔轶　学号：241220173　实验日期：2026 年 12 月 3 日"
+        "姓名：乔轶　学号：241220173　实验日期：2026 年 12 月 3 日至 12 月 5 日"
       ],
       [
         "p",
@@ -12,7 +12,7 @@
       ],
       [
         "p",
-        "本报告为本地验收版。分析、测试和修复已在本地完成；按照先本地确认、暂不推送的安排，GitHub Actions 云端运行与成功截图仍待推送后补齐，当前材料尚不是最终提交版。"
+        "本实验的软件分析、测试和修复已完成，并已推送至原 GitHub 仓库。GitHub Actions 的 push 运行成功，真实触发摘要和完整步骤截图见附录，使用大模型的过程与心得已采用本人修改稿。提交材料按手册组织并打包，最终由本人上传至课程提交系统。"
       ],
       [
         "table",
@@ -412,7 +412,7 @@
       ],
       [
         "p",
-        "新增确定性单元测试共 43 条；结合继承的 33 项回归测试、新增 6 项 HTTP 集成测试、3 项性质测试，pytest 共收集并通过 85 项测试，另有 11 个 unittest 子测试通过。JUnit 展开子测试后记录 96 个 testcase，统计口径不同。"
+        "新增确定性单元测试共 43 条；结合继承的 33 项回归测试、新增 6 项 HTTP 集成测试、3 项性质测试，pytest 共收集并通过 85 项测试，另有 11 个 unittest 子测试通过。JUnit 汇总数包含子测试为 96，XML 中独立 testcase 元素有 85 个；逐用例 CSV 按这 85 项列出。"
       ],
       [
         "code",
@@ -727,7 +727,7 @@
       ],
       [
         "code",
-        "# This file belongs at the ROOT of the existing SE-project repository.\nname: Lab4 analysis and tests\non:\n  push:\n    branches: [main]  # Run after an approved push to the existing repository.\n  pull_request:\n    branches: [main]\n  workflow_dispatch:  # Allow manual reruns after the workflow has been pushed.\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    defaults:\n      run:\n        working-directory: 第四次实验/实验4_241220173_乔轶\n    env:\n      PYTHONPATH: project\n      PYTHONUTF8: '1'\n    steps:\n      - name: Checkout existing repository\n        uses: actions/checkout@v4\n      - name: Set up Python 3.12\n        uses: actions/setup-python@v5\n        with:\n          python-version: '3.12'\n      - name: Install experiment tools\n        run: python -m pip install -r project/requirements-lock.txt\n      - name: Compile and lint application\n        run: |\n          python -m compileall -q project/market\n          python -m ruff check project/market"
+        "# This file belongs at the ROOT of the existing SE-project repository.\nname: Lab4 analysis and tests\non:\n  push:\n    branches: [main]  # Run after an approved push to the existing repository.\n  pull_request:\n    branches: [main]\n  workflow_dispatch:  # Allow manual reruns after the workflow has been pushed.\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    defaults:\n      run:\n        working-directory: 第四次实验/实验4_241220173_乔轶\n    env:\n      PYTHONPATH: project\n      PYTHONUTF8: '1'\n    steps:\n      - name: Checkout existing repository\n        uses: actions/checkout@v7.0.1\n      - name: Set up Python 3.12\n        uses: actions/setup-python@v7.1.0\n        with:\n          python-version: '3.12'\n      - name: Install experiment tools\n        run: python -m pip install -r project/requirements-lock.txt\n      - name: Compile and lint application\n        run: |\n          python -m compileall -q project/market\n          python -m ruff check project/market"
       ],
       [
         "p",
@@ -740,7 +740,7 @@
     [
       [
         "code",
-        "          node --check project/market/web/app.js\n      - name: Run all unit integration and generative tests\n        # All inherited and new tests run. JSON branch coverage is gated at 80%.\n        run: >-\n          python -m pytest project/tests test/unit test/integration test/fuzz\n          -c test/pytest.ini -v --hypothesis-show-statistics\n          --junitxml=test/records/ci-junit.xml\n          --cov=market.request_validation --cov-branch\n          --cov-report=term-missing --cov-report=xml:test/records/ci-coverage.xml\n          --cov-fail-under=80\n      - name: Verify integrated flow spans six business modules\n        run: python test/integration/trace_modules.py\n      - name: Check repaired formal contracts\n        run: >-\n          python -m crosshair check analyze/CrossHair/fixed_contracts.py\n          project/lab_mutants/fixed.py --analysis_kind=PEP316\n          --report_all --per_condition_timeout=15\n      - name: Upload test evidence\n        if: always()  # Keep diagnostic evidence even when a test fails.\n        uses: actions/upload-artifact@v4\n        with:\n          name: lab4-test-evidence\n          path: |\n            第四次实验/实验4_241220173_乔轶/test/records/ci-*.xml\n            第四次实验/实验4_241220173_乔轶/test/records/integration_modules.json"
+        "          node --check project/market/web/app.js\n      - name: Run all unit integration and generative tests\n        # All inherited and new tests run. JSON branch coverage is gated at 80%.\n        run: >-\n          python -m pytest project/tests test/unit test/integration test/fuzz\n          -c test/pytest.ini -v --hypothesis-show-statistics\n          --junitxml=test/records/ci-junit.xml\n          --cov=market.request_validation --cov-branch\n          --cov-report=term-missing --cov-report=xml:test/records/ci-coverage.xml\n          --cov-fail-under=80\n      - name: Verify integrated flow spans six business modules\n        run: python test/integration/trace_modules.py\n      - name: Check repaired formal contracts\n        run: >-\n          python -m crosshair check analyze/CrossHair/fixed_contracts.py\n          project/lab_mutants/fixed.py --analysis_kind=PEP316\n          --report_all --per_condition_timeout=15\n      - name: Upload test evidence\n        if: always()  # Keep diagnostic evidence even when a test fails.\n        uses: actions/upload-artifact@v7.0.2\n        with:\n          name: lab4-test-evidence\n          path: |\n            第四次实验/实验4_241220173_乔轶/test/records/ci-*.xml\n            第四次实验/实验4_241220173_乔轶/test/records/integration_modules.json"
       ],
       [
         "p",
@@ -752,11 +752,15 @@
       ],
       [
         "p",
-        "当前遵循先本地确认、暂不推送的安排，未执行 git commit 或 git push，未触发远程 Actions。本地相同核心命令通过，YAML 和工作目录已检查，但不等同于 GitHub 托管环境运行成功。"
+        "已推送到现有仓库 qiaoyi1234/SE-project，主分支为 main。本报告采用提交 c44b447661627f63c243c7b80c36f1145d5441b3 的真实云端运行作为证据，事件为 push，工作流为 Lab4 analysis and tests，结果为 Success。"
       ],
       [
         "p",
-        "本人本地确认并授权推送后，应在现有仓库 Actions 打开该工作流，确认触发事件、任务及所有步骤成功，补充真实成功截图、运行链接和提交哈希。本报告未用本地截图或绘制的绿色对勾替代手册要求的远程成功截图。"
+        "运行编号 #2；运行链接：https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973。全部 12 个执行及收尾步骤成功，包括完整测试、六业务模块集成流程和四项形式化契约，API 返回零告警。真实触发页、整页步骤图和便于阅读的步骤区域截图均保留于 test/records/screenshots，并在附录中展示。"
+      ],
+      [
+        "p",
+        "推送前复核修正了依赖锁文件中的本机 wheel 路径，改为可从包索引安装的固定版本；首次云端成功后，按官方已发布版本更新 Actions，消除了旧 Node20 兼容提示，并再次通过云端验证。基线清单路径改用跨平台分隔符，原始文件哈希保持不变。"
       ]
     ]
   ],
@@ -774,7 +778,12 @@
       [
         "p",
         "通过这次实验，我体会到大模型能够提高代码审查、测试设计和材料整理的效率，但生成的代码和分析结论仍然需要验证。使用时应明确需求、输入边界和预期结果；如果结果不符合预期，就提供具体的失败输入和错误信息，让模型针对问题修改，再通过测试检查修改是否有效。同时，也需要注意结论的适用范围，不能把局部覆盖率或部分测试通过理解为整个系统已经没有缺陷。"
-      ],
+      ]
+    ]
+  ],
+  [
+    "十三 复现与提交说明",
+    [
       [
         "h",
         "本地运行与复现"
@@ -793,7 +802,7 @@
       ],
       [
         "p",
-        "实验手册：上级目录《实验四：软件分析、测试与修复》PDF，第 1-5 页。证据：analyze 中各工具 raw 输出和 TP/FP JSON；test/records 中 all_tests.txt、junit.xml、coverage.json、HTTP、模糊与进程重放记录；test/test_case_results.csv 为展开后的逐用例结果。"
+        "实验手册：上级目录《实验四：软件分析、测试与修复》PDF，第 1-5 页。证据：analyze 中各工具 raw 输出和 TP/FP JSON；test/records 中 all_tests.txt、junit.xml、coverage.json、HTTP、模糊与进程重放记录；test/test_case_results.csv 按 85 项顶层用例列出结果。"
       ],
       [
         "p",
@@ -801,12 +810,12 @@
       ],
       [
         "p",
-        "补齐真实 Actions 成功截图和链接后，以实验4_241220173_乔轶为压缩根目录，打包为同名 zip。手册截止时间为 2026 年 12 月 19 日 00:10。"
+        "提交包为实验4_241220173_乔轶.zip，压缩根目录包含实验报告.pdf、project、analyze 和 test。手册截止时间为 2026 年 12 月 19 日 00:10。"
       ]
     ]
   ],
   [
-    "附录 本地运行界面",
+    "附录一 本地运行界面",
     [
       [
         "p",
@@ -816,6 +825,75 @@
         "image",
         "test/records/screenshots/application.png",
         "图 2　实验四应用的真实本地浏览器界面。"
+      ]
+    ]
+  ],
+  [
+    "附录二 GitHub Actions 触发与结果",
+    [
+      [
+        "p",
+        "以下截图来自真实 GitHub Actions 页面，与下一页步骤截图属于同一运行，未改写网页或绘制结果。"
+      ],
+      [
+        "table",
+        [
+          "字段",
+          "真实值"
+        ],
+        [
+          [
+            "工作流",
+            "Lab4 analysis and tests"
+          ],
+          [
+            "事件 / 分支",
+            "push / main"
+          ],
+          [
+            "运行与任务编号",
+            "47504368973 / 145625225708"
+          ],
+          [
+            "测试提交",
+            "c44b447661627f63c243c7b80c36f1145d5441b3"
+          ],
+          [
+            "运行结果",
+            "Success；所有步骤成功；零告警"
+          ],
+          [
+            "运行链接",
+            "https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973"
+          ]
+        ],
+        [
+          110,
+          385
+        ]
+      ],
+      [
+        "image",
+        "test/records/screenshots/ci-summary.png",
+        "图 3　实际 GitHub 触发事件及 Success 摘要。"
+      ]
+    ]
+  ],
+  [
+    "附录三 GitHub Actions 全部步骤",
+    [
+      [
+        "p",
+        "同一运行的任务页显示全部步骤成功。GitHub 当前界面用步骤勾选与绿色任务状态表示成功；原始整页截图 ci-steps.png 和区域截图 ci-steps-detail.png 均保留，逐步骤原始数据见 test/records/ci/jobs.json。"
+      ],
+      [
+        "image",
+        "test/records/screenshots/ci-steps-detail.png",
+        "图 4　实际任务的全部执行及收尾步骤，均成功。"
+      ],
+      [
+        "p",
+        "任务链接：https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973/job/145625225708。截图与官方 API 交叉核验，未将本地测试结果当作云端成功证据。"
       ]
     ]
   ]

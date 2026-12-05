@@ -3,7 +3,7 @@
     "syntax_checked": true,
     "root_copy_equal": true,
     "working_directory_exists": true,
-    "remote_run_performed": false
+    "remote_run_performed": true
   },
   "baseline_snapshot": {
     "files_verified": 17,
@@ -28,6 +28,6 @@
   "submission_materials": {
     "three_tool_tp_fp_pairs_valid": true,
     "report_pdf_exists": true,
-    "cloud_screenshot_pending": true
+    "cloud_screenshot_pending": false
   }
 }

@@ -1,6 +1,22 @@
 {
-  "status": "pending_user_approval_to_push",
-  "remote_run_performed": false,
-  "github_actions_screenshot_available": false,
-  "reason": "User explicitly requested local implementation first; no push was performed."
+  "status": "completed",
+  "remote_run_performed": true,
+  "github_actions_screenshot_available": true,
+  "workflow": "Lab4 analysis and tests",
+  "event": "push",
+  "conclusion": "success",
+  "head_sha": "c44b447661627f63c243c7b80c36f1145d5441b3",
+  "run_id": 47504368973,
+  "job_id": 145625225708,
+  "run_number": 2,
+  "run_url": "https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973",
+  "job_url": "https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973/job/145625225708",
+  "all_steps_successful": true,
+  "annotations": 0,
+  "retrieved_at": "2026-12-05T17:30:38.515712+08:00",
+  "screenshot_files": [
+    "test/records/screenshots/ci-summary.png",
+    "test/records/screenshots/ci-steps.png",
+    "test/records/screenshots/ci-steps-detail.png"
+  ]
 }

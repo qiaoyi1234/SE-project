@@ -80,10 +80,48 @@
       "status": "satisfied"
     }
   ],
-  "remaining_before_final_delivery": [
-    "CI push and successful remote run",
-    "Real GitHub Actions screenshot and final report update",
-    "Named zip with report/project/analyze/test"
-  ],
-  "student_upload": "最终压缩包需由学生提交至 cslab-cms，截止2026-12-19 00:10。"
+  "remaining_before_final_delivery": [],
+  "student_upload": "需本人在2026-12-19 00:10前将桌面 ZIP 上传至 cslab-cms；本会话未代为提交课程系统。",
+  "verified_delivery": [
+    {
+      "id": "2.2-4",
+      "requirement": "推送至现有GitHub并成功运行全部测试",
+      "status": "satisfied",
+      "evidence": "https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973",
+      "tested_commit": "c44b447661627f63c243c7b80c36f1145d5441b3"
+    },
+    {
+      "id": "3.1-ci-screenshot",
+      "requirement": "真实工作流名称、触发事件与全部步骤成功截图",
+      "status": "satisfied",
+      "evidence": [
+        "test/records/screenshots/ci-summary.png",
+        "test/records/screenshots/ci-steps.png",
+        "test/records/screenshots/ci-steps-detail.png"
+      ]
+    },
+    {
+      "id": "3.1-report",
+      "requirement": "报告含三工具、测试、修复、完整CI与本人修改后的大模型心得",
+      "status": "satisfied",
+      "evidence": "实验报告.pdf，16页；用户原文逐段核验一致，全部页面已渲染检查。"
+    },
+    {
+      "id": "3.2-zip",
+      "requirement": "正确学号姓名命名、四项目录结构及完整性校验",
+      "status": "satisfied",
+      "evidence": {
+        "archive": "C:\\Users\\乔轶\\Desktop\\实验4_241220173_乔轶.zip",
+        "root_entries": [
+          "analyze",
+          "project",
+          "test",
+          "实验报告.pdf"
+        ],
+        "crc_verified": true,
+        "all_file_hashes_verified": true,
+        "report_matches_final": true
+      }
+    }
+  ]
 }

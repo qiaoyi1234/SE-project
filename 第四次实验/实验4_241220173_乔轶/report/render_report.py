@@ -16,6 +16,7 @@ cv=read('test/records/coverage.json')['totals']
 ex=read('test/records/execution_tests.json')
 fuzz=read('test/records/fuzz_baseline.json')
 comparison=read('analyze/tool_comparison.json')['tools']
+ci_status=read('test/ci_status.json')
 ci=(ROOT/'project/.github/workflows/ci.yml').read_text(encoding='utf-8').splitlines()
 assert all(r['ok'] for r in ex['results'])
 assert '85 passed, 11 subtests passed' in (ROOT/'test/records/all_tests.txt').read_text(encoding='utf-8')
@@ -34,9 +35,9 @@ def code(x):return ('code',x)
 def table(headers,rows,widths):return ('table',headers,rows,widths)
 def pic(path,caption):return ('image',path,caption)
 section('一 实验概况与环境',
- p('姓名：乔轶　学号：241220173　实验日期：2026 年 12 月 3 日'),
+ p('姓名：乔轶　学号：241220173　实验日期：2026 年 12 月 3 日至 12 月 5 日'),
  p('本实验以实验三的校园二手交易系统为对象，完成软件分析、软件测试和缺陷修复。实验四在现有 SE-project 大仓库中保存独立项目副本，实验三版本保持不变。基线提交为 2c4e8d28104d314a5ea23db65c97fb0819fbf720。'),
- p('本报告为本地验收版。分析、测试和修复已在本地完成；按照先本地确认、暂不推送的安排，GitHub Actions 云端运行与成功截图仍待推送后补齐，当前材料尚不是最终提交版。'),
+ p('本实验的软件分析、测试和修复已完成，并已推送至原 GitHub 仓库。GitHub Actions 的 push 运行成功，真实触发摘要和完整步骤截图见附录，使用大模型的过程与心得已采用本人修改稿。提交材料按手册组织并打包，最终由本人上传至课程提交系统。'),
  table(['项目','实际环境与选择'],[
  ['操作系统',ex['platform']],['语言与数据库','Python 3.12.6，JavaScript 浏览器界面，临时 SQLite 数据库'],
  ['静态分析','Bandit 1.9.4'],['模型分析','Codex 当前会话，读取关键源码；未另行调用模型 API'],
@@ -126,19 +127,31 @@ section('十 持续集成配置 上',
 section('十一 持续集成配置 下',code('\n'.join(ci[33:])),
  p('测试步骤覆盖全部继承与新增用例，并对目标子功能设置 80% 的覆盖门槛；随后运行四项修复契约。最后上传 JUnit 与覆盖率 XML，失败时也保留诊断材料。'),
  h('云端运行与截图状态'),
- p('当前遵循先本地确认、暂不推送的安排，未执行 git commit 或 git push，未触发远程 Actions。本地相同核心命令通过，YAML 和工作目录已检查，但不等同于 GitHub 托管环境运行成功。'),
- p('本人本地确认并授权推送后，应在现有仓库 Actions 打开该工作流，确认触发事件、任务及所有步骤成功，补充真实成功截图、运行链接和提交哈希。本报告未用本地截图或绘制的绿色对勾替代手册要求的远程成功截图。'))
+ p('已推送到现有仓库 qiaoyi1234/SE-project，主分支为 main。本报告采用提交 '+ci_status['head_sha']+' 的真实云端运行作为证据，事件为 '+ci_status['event']+'，工作流为 '+ci_status['workflow']+'，结果为 Success。'),
+ p('运行编号 #'+str(ci_status['run_number'])+'；运行链接：'+ci_status['run_url']+'。全部 12 个执行及收尾步骤成功，包括完整测试、六业务模块集成流程和四项形式化契约，API 返回零告警。真实触发页、整页步骤图和便于阅读的步骤区域截图均保留于 test/records/screenshots，并在附录中展示。'),
+ p('推送前复核修正了依赖锁文件中的本机 wheel 路径，改为可从包索引安装的固定版本；首次云端成功后，按官方已发布版本更新 Actions，消除了旧 Node20 兼容提示，并再次通过云端验证。基线清单路径改用跨平台分隔符，原始文件哈希保持不变。'))
 
 section('十二 大模型辅助与复现说明',
  *[p(value) for value in (ROOT/'report/大模型辅助过程与心得_用户定稿.txt').read_text(encoding='utf-8-sig').strip().split('\n\n')],
+)
+section('十三 复现与提交说明',
  h('本地运行与复现'),code('cd project\npython -m market --port 8084 --seed-demo\n# From the submission root, using the lab virtual environment:\npython test/run_lab.py --stage all'),
  p('Windows 可双击 project/run.cmd，在浏览器打开 http://127.0.0.1:8084。演示账号 admin、seller、buyer，密码均为 Demo12345。根目录一键验证.cmd 可重新执行分析和测试；report 中保存可编辑 HTML 与生成脚本。'),
  h('参考资料与证据'),
- p('实验手册：上级目录《实验四：软件分析、测试与修复》PDF，第 1-5 页。证据：analyze 中各工具 raw 输出和 TP/FP JSON；test/records 中 all_tests.txt、junit.xml、coverage.json、HTTP、模糊与进程重放记录；test/test_case_results.csv 为展开后的逐用例结果。'),
+ p('实验手册：上级目录《实验四：软件分析、测试与修复》PDF，第 1-5 页。证据：analyze 中各工具 raw 输出和 TP/FP JSON；test/records 中 all_tests.txt、junit.xml、coverage.json、HTTP、模糊与进程重放记录；test/test_case_results.csv 按 85 项顶层用例列出结果。'),
  p('官方文档（访问日期 2026-12-03）：Bandit Configuration，https://bandit.readthedocs.io/en/latest/config.html；CrossHair Contracts，https://crosshair.readthedocs.io/en/stable/contracts.html；Hypothesis API，https://hypothesis.readthedocs.io/en/latest/reference/api.html；pytest-cov Reporting，https://pytest-cov.readthedocs.io/en/latest/reporting.html；GitHub Building and testing Python，https://docs.github.com/en/actions/tutorials/build-and-test-code/python。'),
- p('补齐真实 Actions 成功截图和链接后，以实验4_241220173_乔轶为压缩根目录，打包为同名 zip。手册截止时间为 2026 年 12 月 19 日 00:10。'))
+ p('提交包为实验4_241220173_乔轶.zip，压缩根目录包含实验报告.pdf、project、analyze 和 test。手册截止时间为 2026 年 12 月 19 日 00:10。'))
 
-section('附录 本地运行界面', p('修复版使用独立临时演示数据运行，通过买家账号实际登录，商品列表正常显示。下图为浏览器原始截图，未重绘或替换数据。'), pic('test/records/screenshots/application.png','图 2　实验四应用的真实本地浏览器界面。'))
+section('附录一 本地运行界面', p('修复版使用独立临时演示数据运行，通过买家账号实际登录，商品列表正常显示。下图为浏览器原始截图，未重绘或替换数据。'), pic('test/records/screenshots/application.png','图 2　实验四应用的真实本地浏览器界面。'))
+
+section('附录二 GitHub Actions 触发与结果',
+ p('以下截图来自真实 GitHub Actions 页面，与下一页步骤截图属于同一运行，未改写网页或绘制结果。'),
+ table(['字段','真实值'],[['工作流',ci_status['workflow']],['事件 / 分支','push / main'],['运行与任务编号',str(ci_status['run_id'])+' / '+str(ci_status['job_id'])],['测试提交',ci_status['head_sha']],['运行结果','Success；所有步骤成功；零告警'],['运行链接',ci_status['run_url']]],[110,385]),
+ pic('test/records/screenshots/ci-summary.png','图 3　实际 GitHub 触发事件及 Success 摘要。'))
+section('附录三 GitHub Actions 全部步骤',
+ p('同一运行的任务页显示全部步骤成功。GitHub 当前界面用步骤勾选与绿色任务状态表示成功；原始整页截图 ci-steps.png 和区域截图 ci-steps-detail.png 均保留，逐步骤原始数据见 test/records/ci/jobs.json。'),
+ pic('test/records/screenshots/ci-steps-detail.png','图 4　实际任务的全部执行及收尾步骤，均成功。'),
+ p('任务链接：'+ci_status['job_url']+'。截图与官方 API 交叉核验，未将本地测试结果当作云端成功证据。'))
 
 pdfmetrics.registerFont(TTFont('CN',r'C:\Windows\Fonts\simsun.ttc',subfontIndex=0))
 pdfmetrics.registerFont(TTFont('BoldCN',r'C:\Windows\Fonts\msyh.ttc',subfontIndex=0))
@@ -169,11 +182,11 @@ for index,(title,blocks) in enumerate(sections):
    story.extend([t,Spacer(1,9)])
    parts.append('<table><thead><tr>'+''.join('<th>'+html.escape(str(x))+'</th>' for x in heads)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+html.escape(str(x))+'</td>' for x in row)+'</tr>' for row in rows)+'</tbody></table>')
   elif kind=='image' and (ROOT/block[1]).exists():
-   image=Image(str(ROOT/block[1]));ratio=min(495/image.imageWidth,(570 if block[1].endswith("application.png") else 155)/image.imageHeight);image.drawWidth=image.imageWidth*ratio;image.drawHeight=image.imageHeight*ratio
+   image=Image(str(ROOT/block[1]));ratio=min(495/image.imageWidth,(570 if block[1].endswith("application.png") else (570 if "ci-" in block[1] else 155))/image.imageHeight);image.drawWidth=image.imageWidth*ratio;image.drawHeight=image.imageHeight*ratio
    story.extend([image,para(block[2],'caption')]);parts.append('<figure><img src="../'+html.escape(block[1])+'"><figcaption>'+html.escape(block[2])+'</figcaption></figure>')
  parts.append('</section>');web.append(''.join(parts))
 def footer(canvas,doc):
- canvas.saveState();canvas.setFont('CN',8);canvas.setFillColor(colors.HexColor('#555555'));canvas.drawString(50,25,'实验四 软件分析、测试与修复　241220173 乔轶　2026-12-03');canvas.drawRightString(A4[0]-50,25,str(doc.page));canvas.restoreState()
+ canvas.saveState();canvas.setFont('CN',8);canvas.setFillColor(colors.HexColor('#555555'));canvas.drawString(50,25,'实验四 软件分析、测试与修复　241220173 乔轶　2026-12-03 至 12-05');canvas.drawRightString(A4[0]-50,25,str(doc.page));canvas.restoreState()
 SimpleDocTemplate(str(ROOT/'实验报告.pdf'),pagesize=A4,leftMargin=50,rightMargin=50,topMargin=43,bottomMargin=44,title='实验四 软件分析、测试与修复',author='乔轶 241220173').build(story,onFirstPage=footer,onLaterPages=footer)
 css='body{font-family:"Microsoft YaHei",SimSun,serif;color:#17202b;background:#eef1f5;margin:0}section{background:white;max-width:820px;margin:24px auto;padding:38px 48px}h1{font-size:23px}h2{font-size:17px}p{font-size:15px;line-height:1.85}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65;margin:16px 0}th,td{border:1px solid #ccd3dc;padding:9px;text-align:left;vertical-align:top}th{background:#e9eef4}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f8;padding:16px;font:12px/1.6 Consolas,SimSun,monospace}img{max-width:100%}figcaption{text-align:center;font-size:13px}@media print{body{background:white}section{page-break-before:always;margin:0;padding:0}section:first-child{page-break-before:auto}@page{size:A4;margin:20mm}}'
 (ROOT/'report/实验报告_可编辑.html').write_text('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>实验四 软件分析、测试与修复</title><style>'+css+'</style><body>'+''.join(web)+'</body></html>',encoding='utf-8')

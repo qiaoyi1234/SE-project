@@ -1,7 +1,7 @@
 COMMAND: python campus-market.pyz --port <isolated-port> --seed-demo --data-dir <temporary>
-校园二手交易系统：http://127.0.0.1:58944
+校园二手交易系统：http://127.0.0.1:56487
 演示账号 admin / seller / buyer，演示密码均为 Demo12345
-2026-12-05 17:21:59,147 INFO GET /api/v1/health
-2026-12-05 17:21:59,164 INFO GET /app.js
-2026-12-05 17:21:59,303 INFO POST /api/v1/login
-2026-12-05 17:21:59,311 INFO GET /api/v1/products
+2026-12-05 17:32:48,227 INFO GET /api/v1/health
+2026-12-05 17:32:48,241 INFO GET /app.js
+2026-12-05 17:32:48,367 INFO POST /api/v1/login
+2026-12-05 17:32:48,373 INFO GET /api/v1/products

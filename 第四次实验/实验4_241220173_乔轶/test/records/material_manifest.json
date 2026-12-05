@@ -1,29 +1,35 @@
 {
-  "git_head": "2c4e8d28104d314a5ea23db65c97fb0819fbf720",
-  "git_commit_performed": false,
-  "git_push_performed": false,
-  "remote_ci_run_performed": false,
-  "manifest_excludes_itself": true,
+  "scope": "本地仓库交付源文件的物理字节校验，不含本清单自身；ZIP另由package_submission.py逐项校验。",
+  "tested_commit": "c44b447661627f63c243c7b80c36f1145d5441b3",
+  "git_commit_performed": true,
+  "git_push_performed": true,
+  "remote_ci_run_performed": true,
+  "cloud_run_url": "https://github.com/qiaoyi1234/SE-project/actions/runs/47504368973",
   "files": [
     {
+      "path": ".github/.gitattributes",
+      "bytes": 18,
+      "sha256": "5ef7ab392515cdfd6b3d010eb67b53dbca8707cc66526956d9125f973334f863"
+    },
+    {
       "path": ".github/workflows/ci.yml",
-      "bytes": 2157,
-      "sha256": "2e2532529f51d5b5eb952d6422316eebb395414ef1d4250fa599f536949ab5aa"
+      "bytes": 2338,
+      "sha256": "6caab1566fc79277cc5ae0b3ee06393433cea02d44ba286ccba690fd801624d3"
     },
     {
       "path": "第四次实验/.gitattributes",
-      "bytes": 156,
-      "sha256": "86a50116a631311fdcb45986a053b11eb71ee29dfa2dba0a2fec3cc3107ccee4"
+      "bytes": 208,
+      "sha256": "308537319311eaa726399d7c157eeb7b71487ebdd5e9f2f0bc0f264d8c13b550"
     },
     {
       "path": "第四次实验/.gitignore",
-      "bytes": 168,
-      "sha256": "4f58cd907b002df10226f3aebf92d6cbce7fb36fdc5b85b5543f229fa6734ec2"
+      "bytes": 216,
+      "sha256": "0a6393ea4015675e3ddf6698f554adb9461fd691318d36067b3e385e46bd1183"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/README.md",
-      "bytes": 1984,
-      "sha256": "b6721ebcb51a22ae288c631dfc2c0ceb32182db4d751ea8d2ef52de2feb6c1ad"
+      "bytes": 2152,
+      "sha256": "3d954187454c7c56203e8fa8fd86dcede70f334629f9aaeceffa12feef712cc9"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/analyze/Bandit/bandit.yaml",
@@ -197,8 +203,8 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/analyze/baseline_manifest.json",
-      "bytes": 1705,
-      "sha256": "f8b7c5fc81e711d194a64c54734c3893d564b46f5e42f1554fd1f5e9e58de7de"
+      "bytes": 1685,
+      "sha256": "f2128af5a643181eb112a5faf61589c1754dbcd914203bdad451bdd465d48850"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/analyze/repair.patch",
@@ -212,8 +218,8 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/project/.github/workflows/ci.yml",
-      "bytes": 2157,
-      "sha256": "2e2532529f51d5b5eb952d6422316eebb395414ef1d4250fa599f536949ab5aa"
+      "bytes": 2338,
+      "sha256": "6caab1566fc79277cc5ae0b3ee06393433cea02d44ba286ccba690fd801624d3"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/project/README.md",
@@ -347,8 +353,8 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/project/requirements-lock.txt",
-      "bytes": 7077,
-      "sha256": "5ef8e589c9658e6ec54e69e099963ffc51b130310534a70f39544aa7cecb1cd9"
+      "bytes": 587,
+      "sha256": "07d4ad43f3e6e2253297e2e3a4863d909dd58730427a49d4fc1b48bd51053e19"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/project/requirements-mysql.txt",
@@ -412,8 +418,8 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/report/README.md",
-      "bytes": 993,
-      "sha256": "6bbae33caa5175af32704e130e394c191889b753799e7db2c6ff3395a74b3a62"
+      "bytes": 996,
+      "sha256": "e6547e11a6403142b11fbe80f4e1adae71481c58a21868a4c2a470715697822b"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/report/collect_results.py",
@@ -422,23 +428,33 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/report/render_report.py",
-      "bytes": 26456,
-      "sha256": "28f7b013a62ab476170e90002e1d6c7fcb9c3832604e37cf7929adaf995cd8fa"
+      "bytes": 27880,
+      "sha256": "ad2e3259fdbac4ea1ded01ef7076ff4fe53e8a56171487dc1207eb41f2527b37"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/report/report_content.json",
-      "bytes": 31635,
-      "sha256": "9b346504bee0283efe861a0b32782d376bd8a0f7865eb19ab86a51f0013deaf8"
+      "bytes": 35551,
+      "sha256": "c1d27254a34d04f3df9801c70a442ded0e2f69dac3956260afb1bc4af9844d09"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/助教补充要求_集成测试.txt",
+      "bytes": 316,
+      "sha256": "7edc20e54a1d14d538c693ffe5de31bad8310a859a9353be23def0f813e89aa3"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/report/大模型辅助过程与心得_用户定稿.txt",
+      "bytes": 1574,
+      "sha256": "4a39bb0c32690939c1c715f12ab3a69b90c21565fb93d827532a451b49802ad3"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/report/实验报告_可编辑.html",
-      "bytes": 26350,
-      "sha256": "b3f7aa8ed8ddf4583525f11ff17930a6e5a13d1b111faf0abc9bff6eda983529"
+      "bytes": 29761,
+      "sha256": "eefac21656c53f060aa25c3b198f7d8c030602476a76531d3a3b7cea1fda00d3"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/ci_status.json",
-      "bytes": 227,
-      "sha256": "74e687778a80cbed5cbf4e6f6129e52039efec5ac8301f2556f5465e4a2bc5af"
+      "bytes": 801,
+      "sha256": "c12eab5d04a2d4935ff8caa7af6d76e025b66f2c8180817fb03dc1070a2f39f2"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/conftest.py",
@@ -447,8 +463,8 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/final_check.py",
-      "bytes": 5673,
-      "sha256": "41250687ae4aa0781932d0ba6522e455f1cecd0a5513cc5a71f8e5854fbcd2fa"
+      "bytes": 5939,
+      "sha256": "e8146df7806dfb8a81b55c8223389a81eac3f87df443728f8e736e2e706bfa17"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/fuzz/corpus/D1-unicode-invite.json",
@@ -496,6 +512,16 @@
       "sha256": "fd7785bcbe092761a19a5acd48de3ae215bdfc256b532f148cb03f6283645757"
     },
     {
+      "path": "第四次实验/实验4_241220173_乔轶/test/integration/trace_modules.py",
+      "bytes": 1976,
+      "sha256": "1c0efefa25436ea2185c872379faf07fe350b3a240416abc4711bb7c4cd95f4f"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/package_submission.py",
+      "bytes": 3355,
+      "sha256": "91664a92c8a32c52a9b0fab8ffba09f13784ab4511ffa4342fe0ee66e92f1ed1"
+    },
+    {
       "path": "第四次实验/实验4_241220173_乔轶/test/pytest.ini",
       "bytes": 145,
       "sha256": "3c01e5aa72ad4a2f7ed5561660db903461cd5c6fc336fe118300e8c1c79a6f0d"
@@ -508,7 +534,7 @@
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/artifact_smoke.txt",
       "bytes": 409,
-      "sha256": "2b746631a0de3b5d9c80d21f2e3aa05e072ef2a0ff2eefaf49e10b583cbc0b19"
+      "sha256": "2353edf016385911c5580f5505138e2fc5857892e7f9ea011dcf676814134d80"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/bandit_baseline.txt",
@@ -529,6 +555,21 @@
       "path": "第四次实验/实验4_241220173_乔轶/test/records/bandit_repaired_mutants.txt",
       "bytes": 453,
       "sha256": "c8270ead7e9d8139a714e0082aeb7d054a7b74d61175531d1db1931c2a6ac96a"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/ci/annotations.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/ci/jobs.json",
+      "bytes": 4380,
+      "sha256": "546d754afe478d21d8170d2d1e437d25aa616be5fb10b0f5dc298024953a3feb"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/ci/run.json",
+      "bytes": 13820,
+      "sha256": "09ef60dbe4523dbd8a753fbcf4763683122c7a459e895fb35f5d32bd05e95fcd"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/compilation.txt",
@@ -573,7 +614,7 @@
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/final_local_verification.json",
       "bytes": 844,
-      "sha256": "a4591dd6dba4f93203aaa1fef00706eee4367526455b3006384f0c1a600f0f7e"
+      "sha256": "b6fbabf9d4c039b8e510a2023b214da956d88222c0158b0bfd3bb81a4cd7bb23"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/fuzz_baseline.json",
@@ -626,6 +667,16 @@
       "sha256": "cde13462fc8ddd096b5f9ae06907f3f7e6bbd5470529e9295e6f6f6536089c1c"
     },
     {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/integration_modules.json",
+      "bytes": 1802,
+      "sha256": "cbd87c7178a7adc98e926ae8c70c7d155ac21c90f02a9bf827433a1effc3b08c"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/integration_modules.txt",
+      "bytes": 1804,
+      "sha256": "78ac28473972634d688a1fdd8b99aefe9cc77e1e713f506c027845d96d337397"
+    },
+    {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/javascript_syntax.txt",
       "bytes": 63,
       "sha256": "ace01abfdb362cfa1e0b24cb7f7bf8a67a0c5ced1b66184f3691813850915957"
@@ -639,6 +690,11 @@
       "path": "第四次实验/实验4_241220173_乔轶/test/records/package_build.txt",
       "bytes": 200,
       "sha256": "830cb73dfa50c0c861973e38440c77831f6b01db924b0f4d93b9040db869fa3e"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/portable_requirements_check.txt",
+      "bytes": 7201,
+      "sha256": "2adfddb7951df3cff74ab2f679784b88a0dd134bf1c30e33991dbc4d9b07a18e"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/process_baseline_D1-unicode-invite.txt",
@@ -671,6 +727,11 @@
       "sha256": "a8c0e2a9ff1da141b2d0cb27f9c189dc37859ad7dabe98c7466281dd3ee6ae05"
     },
     {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/requirements_audit.json",
+      "bytes": 4868,
+      "sha256": "fa4704c54c85d55efd54045407ccae72db6dfb505c4033a9e5ba052eadf12457"
+    },
+    {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/ruff.txt",
       "bytes": 167,
       "sha256": "08279f2d44a0f6c8c2d6eddd99716b4caf3735983104e0011eb7b8e3f29a813f"
@@ -679,6 +740,21 @@
       "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/application.png",
       "bytes": 99772,
       "sha256": "59f094a7d762be366e4af17cb5c9f602bb8c6b24cda9e283a6dd2dbc48d62843"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/ci-steps-detail.png",
+      "bytes": 28124,
+      "sha256": "dc4475cb0551002d5de2da1b2aa6ae63fafc270e30b5ad1e5646c05aa70ee6dd"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/ci-steps.png",
+      "bytes": 69424,
+      "sha256": "9123cdbcbe0e471af964deb1266c7ea388e6e21abdfd11e905e9119ffbb06e63"
+    },
+    {
+      "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/ci-summary.png",
+      "bytes": 65426,
+      "sha256": "0f63e5b689466a569af6bf3a441a752cbdea9148f579f698f9774cfebaad262c"
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/test/records/screenshots/coverage.png",
@@ -717,13 +793,8 @@
     },
     {
       "path": "第四次实验/实验4_241220173_乔轶/实验报告.pdf",
-      "bytes": 377490,
-      "sha256": "dfd49c604fd2ad9463f201aef5f2da77a0b7d0ba03c5435236e9da9a990a6525"
-    },
-    {
-      "path": "第四次实验/实验四：软件分析、测试与修复.pdf",
-      "bytes": 303416,
-      "sha256": "1081ed3ce22cde5dcf508d30ab0351b33788882d5413507875f245cbc4f40e5c"
+      "bytes": 480319,
+      "sha256": "d1cc9e288dfda82075b6129abf71474ad348a452953996471b084ab155344fa5"
     }
   ]
 }
