@@ -16,6 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 repo=ROOT.parents[1]
 records=ROOT/'test/records'
 results={}
+ci_status=json.loads((ROOT/'test/ci_status.json').read_text(encoding='utf-8'))
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 # The root workflow and submission copy must agree byte-for-byte.
 workflow=repo/'.github/workflows/ci.yml'
@@ -28,7 +29,7 @@ working=repo/config['jobs']['test']['defaults']['run']['working-directory']
 assert working.resolve()==ROOT.resolve()
 for path in ['project/requirements-lock.txt','project/tests','test/unit','test/integration','test/fuzz','analyze/CrossHair/fixed_contracts.py']:
  assert (working/path).exists(),path
-results['workflow']={'syntax_checked':True,'root_copy_equal':True,'working_directory_exists':True,'remote_run_performed':False}
+results['workflow']={'syntax_checked':True,'root_copy_equal':True,'working_directory_exists':True,'remote_run_performed':bool(ci_status.get('remote_run_performed'))}
 # Verify the preserved source before reporting fix comparisons.
 manifest=json.loads((ROOT/'analyze/baseline_manifest.json').read_text(encoding='utf-8'))
 for name,expected in manifest['files'].items():assert digest(ROOT/'analyze/baseline'/name)==expected,name
@@ -86,6 +87,6 @@ for name in ['Bandit','ChatGPT','CrossHair']:
  for verdict in ['true_positive','false_positive']:
   p=ROOT/f'analyze/{name}/{verdict}.json';value=json.loads(p.read_text(encoding='utf-8'));assert isinstance(value,dict)
  assert sum(len(json.loads((ROOT/f'analyze/{name}/{v}.json').read_text(encoding='utf-8'))) for v in ['true_positive','false_positive'])<=5
-results['submission_materials']={'three_tool_tp_fp_pairs_valid':True,'report_pdf_exists':(ROOT/'实验报告.pdf').is_file(),'cloud_screenshot_pending':True}
+results['submission_materials']={'three_tool_tp_fp_pairs_valid':True,'report_pdf_exists':(ROOT/'实验报告.pdf').is_file(),'cloud_screenshot_pending':not bool(ci_status.get('github_actions_screenshot_available'))}
 (records/'final_local_verification.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
 print(json.dumps(results,ensure_ascii=False,indent=2))
